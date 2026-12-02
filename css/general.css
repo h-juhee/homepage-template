@@ -1,0 +1,135 @@
+#general .intro {
+  background-image: url("../images/wisdom_intro.png");
+  padding-top: 4.1667vw;
+  height: 800px;
+  background-size: cover;
+    background-position: center;
+}
+
+
+#general #faqAccordion .accordion-item {
+    border-radius: 999px;
+
+    
+}
+#general #faqAccordion .accordion-item .accordion-button {
+    box-shadow: none;
+}
+#general #faqAccordion .accordion-item.active {
+    border-radius: 20px!important;
+        background-color: var(--sub-color) !important;
+}
+
+#general #faqAccordion .accordion-item.active .accordion-button {
+    background-color: var(--sub-color) !important;
+    color: #fff !important;
+    box-shadow: none;
+}
+#general #faqAccordion .accordion-item.active .accordion-button::after {
+    color: #fff!important;;
+}
+#general #faqAccordion .accordion-item.active .accordion-button span {
+    color: #fff!important;
+}
+#general #faqAccordion .accordion-item.active .accordion-body {
+    color: #fff;
+font-size: 22px;
+font-style: normal;
+font-weight: 400;
+line-height: 160%; /* 35.2px */
+letter-spacing: -1px;
+
+}
+
+#general .generalPoint ul {
+    width: 31.77vw;
+    max-width: 610px;;
+}
+
+
+@media screen and (max-width: 990px) {
+#general .generalPoint ul {
+    max-width: 100vw;
+}
+}
+
+#general .generalPoint ul li {
+   background-color: #fff;
+   border-radius: 30px 0 30px 0;
+}
+#general .generalPoint .tab-img-panel { display: none; }
+#general .generalPoint .tab-img-panel.active { display: block; }
+#general .generalPoint .tab-trigger { cursor: pointer;  transition: opacity 0.2s; }
+#general .generalPoint .tab-trigger.active { opacity: 1; background-color: var(--sub-color);}
+#general .generalPoint .tab-trigger.active  div {
+    filter: brightness(100);    
+}
+#general .generalPoint .tab-trigger.active  div img {
+filter: contrast(0.5);
+}
+
+/* ============================================================
+// 사랑니발치
+// ============================================================ */
+
+/* .cavity {} */
+
+
+.wisdom #sect03  {
+      background-image: url("../images/generalBoxBG.png");
+      background-size: cover;
+}
+
+
+/* ============================================================
+// 스케일링
+// ============================================================ */
+
+/* .cavity {} */
+
+
+.scale #sect02 .box {
+      background-image: url("../images/logoBoxBG.png");
+      border-radius: 0 60px 0 60px;
+       background-size: cover;
+      flex: 1;
+}
+.scale #sect03  {
+     background-image: url("../images/generalBoxBG.png");
+      background-size: cover;
+}
+
+
+/* ============================================================
+// 턱관절치료
+// ============================================================ */
+
+
+.jaw #sect02 .box {
+      background-image: url("../images/logoBoxBG.png");
+      border-radius: 0 60px 0 60px;
+       background-size: cover;
+      flex: 1;
+}
+.jaw #sect03  {
+      background-image: url("../images/generalBoxBG.png");
+      background-size: cover;
+}
+/* ============================================================
+// 수액치료
+// ============================================================ */
+
+/* .cavity {} */
+
+
+.water #sect03 .box {
+      background-image: url("../images/logoBoxBG.png");
+      border-radius: 0 60px 0 60px;
+       background-size: cover;
+      flex: 1;
+}
+.water #sect04  {
+        background-image: url("../images/generalBoxBG.png");
+      background-size: cover;
+}
+

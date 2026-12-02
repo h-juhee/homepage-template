@@ -1,0 +1,1025 @@
+/* ==================== 
+   Gallery Common Styles
+   ==================== */
+.gallery-swiper-basic,
+.gallery-swiper-thumbnail,
+.gallery-grid-masonry,
+.gallery-grid-3x3,
+.gallery-grid-4x4,
+.gallery-swiper-text-pagination-top,
+.gallery-swiper-text-pagination-bottom,
+.gallery-swiper-thumbnail-text,
+.gallery-swiper-caption {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--sp-40) var(--sp-20);
+}
+
+.gallery-swiper-left-title,
+.gallery-swiper-right-title {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--sp-40) 0;
+}
+
+.gallery-swiper-basic img,
+.gallery-swiper-thumbnail img,
+.gallery-grid-masonry img,
+.gallery-grid-3x3 img,
+.gallery-grid-4x4 img,
+.gallery-swiper-left-title img,
+.gallery-swiper-right-title img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ==================== 
+   Swiper Basic
+   ==================== */
+.gallery-swiper-basic .swiper {
+    width: 100%;
+    height: clamp(350px, 40vw, 500px);
+    position: relative;
+}
+
+.gallery-swiper-basic .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+}
+
+.gallery-swiper-basic .swiper-button-prev,
+.gallery-swiper-basic .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.gallery-swiper-basic .swiper-button-prev:after,
+.gallery-swiper-basic .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.gallery-swiper-basic .swiper-pagination-bullet-active {
+    background: var(--gray-800);
+}
+
+/* ==================== 
+   Swiper Thumbnail
+   ==================== */
+.gallery-swiper-thumbnail .swiper-main {
+    height: clamp(350px, 40vw, 500px);
+    width: 100%;
+    margin-bottom: var(--sp-10);
+}
+
+.gallery-swiper-thumbnail .swiper-thumbs {
+    height: clamp(80px, 8vw, 100px);
+    box-sizing: border-box;
+    padding: var(--sp-10) 0;
+}
+
+.gallery-swiper-thumbnail .swiper-thumbs .swiper-slide {
+    width: 20%;
+    height: 100%;
+    opacity: 0.4;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.gallery-swiper-thumbnail .swiper-thumbs .swiper-slide-thumb-active {
+    opacity: 1;
+}
+
+.gallery-swiper-thumbnail .swiper-main .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+}
+
+/* ==================== 
+   Grid Masonry
+   ==================== */
+.gallery-grid-masonry {
+    column-count: 3;
+    column-gap: var(--sp-16);
+}
+
+.gallery-grid-masonry .masonry-item {
+    break-inside: avoid;
+    margin-bottom: var(--sp-16);
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sp-8);
+}
+
+.gallery-grid-masonry .masonry-item:hover {
+    transform: scale(1.02);
+}
+
+.gallery-grid-masonry .masonry-item img {
+    border-radius: var(--sp-8);
+}
+
+/* ==================== 
+   Grid 3x3
+   ==================== */
+.gallery-grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-16);
+}
+
+.gallery-grid-3x3 .grid-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--sp-8);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery-grid-3x3 .grid-item:hover {
+    transform: scale(1.05);
+}
+
+/* ==================== 
+   Grid 4x4
+   ==================== */
+.gallery-grid-4x4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-10);
+}
+
+.gallery-grid-4x4 .grid-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--sp-8);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery-grid-4x4 .grid-item:hover {
+    transform: scale(1.05);
+}
+
+/* ==================== 
+   Swiper Left Title (수정 완료)
+   ==================== */
+.gallery-swiper-left-title {
+    display: flex;
+    gap: 0;
+    align-items: center;
+}
+
+.gallery-swiper-left-title .text-area {
+    flex: 0 0 auto;
+    width: clamp(280px, 30%, 400px);
+    padding: var(--sp-40) var(--sp-32);
+}
+
+.gallery-swiper-left-title .text-area h2 {
+    font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.5rem);
+    font-weight: 700;
+    margin-bottom: var(--sp-20);
+    color: var(--t-color);
+}
+
+.gallery-swiper-left-title .text-area p {
+    font-size: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+    line-height: var(--lh-175);
+    color: var(--c-color);
+}
+
+.gallery-swiper-left-title .swiper-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.gallery-swiper-left-title .swiper {
+    width: 100%;
+    height: clamp(350px, 40vw, 500px);
+    position: relative;
+}
+
+.gallery-swiper-left-title .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.gallery-swiper-left-title .swiper-button-prev,
+.gallery-swiper-left-title .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.gallery-swiper-left-title .swiper-button-prev:after,
+.gallery-swiper-left-title .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.gallery-swiper-left-title .swiper-pagination-bullet-active {
+    background: var(--gray-800);
+}
+
+/* ==================== 
+   Swiper Right Title (수정 완료)
+   ==================== */
+.gallery-swiper-right-title {
+    display: flex;
+    gap: 0;
+    align-items: center;
+}
+
+.gallery-swiper-right-title .swiper-area {
+    flex: 1;
+    min-width: 0;
+    order: 1;
+}
+
+.gallery-swiper-right-title .swiper {
+    width: 100%;
+    height: clamp(350px, 40vw, 500px);
+    position: relative;
+}
+
+.gallery-swiper-right-title .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.gallery-swiper-right-title .text-area {
+    flex: 0 0 auto;
+    width: clamp(280px, 30%, 400px);
+    padding: var(--sp-40) var(--sp-32);
+    order: 2;
+}
+
+.gallery-swiper-right-title .text-area h2 {
+    font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.5rem);
+    font-weight: 700;
+    margin-bottom: var(--sp-20);
+    color: var(--t-color);
+}
+
+.gallery-swiper-right-title .text-area p {
+    font-size: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+    line-height: var(--lh-175);
+    color: var(--c-color);
+}
+
+.gallery-swiper-right-title .swiper-button-prev,
+.gallery-swiper-right-title .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.gallery-swiper-right-title .swiper-button-prev:after,
+.gallery-swiper-right-title .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.gallery-swiper-right-title .swiper-pagination-bullet-active {
+    background: var(--gray-800);
+}
+
+/* ==================== 
+   Text Pagination Top
+   ==================== */
+.gallery-swiper-text-pagination-top .text-pagination-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-bottom: var(--sp-32);
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+/* 배경선 (회색) */
+.gallery-swiper-text-pagination-top .text-pagination-top::before {
+    content: '';
+    position: absolute;
+    top: clamp(14px, 1.2vw, 16px);
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: var(--gray-300);
+    z-index: 0;
+}
+
+/* 진행선 (파란색) */
+.gallery-swiper-text-pagination-top .text-pagination-top::after {
+    content: '';
+    position: absolute;
+    top: clamp(14px, 1.2vw, 16px);
+    left: 10%;
+    height: 3px;
+    background: var(--main-color);
+    z-index: 0;
+    transition: width 0.4s ease;
+    width: var(--progress, 0%);
+}
+
+.gallery-swiper-text-pagination-top .text-bullet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-10);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 0 var(--sp-10);
+}
+
+.gallery-swiper-text-pagination-top .text-bullet:hover .bullet-number {
+    transform: scale(1.1);
+}
+
+.gallery-swiper-text-pagination-top .bullet-number {
+    width: clamp(28px, 2.5vw, 32px);
+    height: clamp(28px, 2.5vw, 32px);
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+/* bullet-number 뒤에 흰 배경 추가 (선을 가리지 않도록) */
+.gallery-swiper-text-pagination-top .bullet-number::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: #9ea8b4;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gallery-swiper-text-pagination-top .bullet-text {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    color: var(--gray-600);
+    text-align: center;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.gallery-swiper-text-pagination-top .text-bullet.active .bullet-number {
+    background: var(--main-color);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.gallery-swiper-text-pagination-top .text-bullet.active .bullet-number::before {
+     content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: var(--main-color);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gallery-swiper-text-pagination-top .text-bullet.active .bullet-text {
+    color: var(--main-color);
+    font-weight: 600;
+}
+
+/* 완료된 단계 스타일 */
+.gallery-swiper-text-pagination-top .text-bullet.completed .bullet-number {
+    background: var(--main-color);
+    color: var(--white);
+}
+
+.gallery-swiper-text-pagination-top .text-bullet.completed .bullet-number::before {
+      background: var(--main-color);
+}
+
+.gallery-swiper-text-pagination-top .text-bullet.completed .bullet-text {
+    color: var(--main-color);
+    font-weight: 500;
+}
+
+.gallery-swiper-text-pagination-top .swiper {
+    width: 100%;
+    height: clamp(350px, 40vw, 500px);
+    position: relative;
+}
+
+.gallery-swiper-text-pagination-top .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparents;
+}
+
+.gallery-swiper-text-pagination-top .swiper-button-prev,
+.gallery-swiper-text-pagination-top .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.gallery-swiper-text-pagination-top .swiper-button-prev:after,
+.gallery-swiper-text-pagination-top .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+/* ==================== 
+   Text Pagination Bottom
+   ==================== */
+.gallery-swiper-text-pagination-bottom .swiper {
+    width: 100%;
+    height: clamp(350px, 40vw, 500px);
+    position: relative;
+    margin-bottom: var(--sp-32);
+}
+
+.gallery-swiper-text-pagination-bottom .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+}
+
+.gallery-swiper-text-pagination-bottom .swiper-button-prev,
+.gallery-swiper-text-pagination-bottom .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.gallery-swiper-text-pagination-bottom .swiper-button-prev:after,
+.gallery-swiper-text-pagination-bottom .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.gallery-swiper-text-pagination-bottom .text-pagination-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+/* 배경선 (회색) */
+.gallery-swiper-text-pagination-bottom .text-pagination-bottom::before {
+    content: '';
+    position: absolute;
+    top: clamp(14px, 1.2vw, 16px);
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: var(--gray-300);
+    z-index: 0;
+}
+
+/* 진행선 (파란색) */
+.gallery-swiper-text-pagination-bottom .text-pagination-bottom::after {
+    content: '';
+    position: absolute;
+    top: clamp(14px, 1.2vw, 16px);
+    left: 10%;
+    height: 3px;
+    background: var(--main-color);
+    z-index: 0;
+    transition: width 0.4s ease;
+    width: var(--progress, 0%);
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-10);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 0 var(--sp-10);
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet:hover .bullet-number {
+    transform: scale(1.1);
+}
+
+.gallery-swiper-text-pagination-bottom .bullet-number {
+    width: clamp(28px, 2.5vw, 32px);
+    height: clamp(28px, 2.5vw, 32px);
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+/* bullet-number 뒤에 흰 배경 추가 (선을 가리지 않도록) */
+.gallery-swiper-text-pagination-bottom .bullet-number::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: #9ea8b4;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gallery-swiper-text-pagination-bottom .bullet-text {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    color: var(--gray-600);
+    text-align: center;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet.active .bullet-number {
+    background: var(--main-color);
+    color: var(--white);
+    transform: scale(1.1);
+}
+.gallery-swiper-text-pagination-bottom .text-bullet.active .bullet-number::before {
+        content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: var(--main-color);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet.active .bullet-text {
+    color: var(--t-color);
+    font-weight: 600;
+}
+
+/* 완료된 단계 스타일 */
+.gallery-swiper-text-pagination-bottom .text-bullet.completed .bullet-number {
+    background: var(--main-color)!important;
+    color: var(--white);
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet.completed .bullet-number::before {
+        content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: var(--main-color);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gallery-swiper-text-pagination-bottom .text-bullet.completed .bullet-text {
+    color: var(--main-color);
+    font-weight: 500;
+}
+
+/* ==================== 
+   Thumbnail with Text
+   ==================== */
+.gallery-swiper-thumbnail-text .swiper-main {
+    height: clamp(350px, 40vw, 500px);
+    width: 100%;
+    margin-bottom: var(--sp-10);
+}
+
+.gallery-swiper-thumbnail-text .swiper-main .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+}
+
+.gallery-swiper-thumbnail-text .slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--white);
+    padding: var(--sp-16);
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    text-align: center;
+}
+
+.gallery-swiper-thumbnail-text .swiper-thumbs-text {
+    height: clamp(100px, 10vw, 120px);
+    box-sizing: border-box;
+    padding: var(--sp-10) 0;
+}
+
+.gallery-swiper-thumbnail-text .swiper-thumbs-text .swiper-slide {
+    width: 20%;
+    height: 100%;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sp-8);
+    border: 2px solid transparent;
+}
+
+.gallery-swiper-thumbnail-text .swiper-thumbs-text .swiper-slide:hover {
+    opacity: 0.8;
+}
+
+.gallery-swiper-thumbnail-text .swiper-thumbs-text .swiper-slide-thumb-active {
+    opacity: 1;
+    border-color: var(--gray-800);
+}
+
+.gallery-swiper-thumbnail-text .thumb-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--white);
+    padding: var(--sp-8);
+    font-size: clamp(0.75rem, 0.8vw, 0.875rem);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ==================== 
+   Caption Swiper
+   ==================== */
+.gallery-swiper-caption .swiper {
+    width: 100%;
+}
+
+.gallery-swiper-caption .swiper-slide {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-swiper-caption .slide-image {
+    height: clamp(350px, 40vw, 500px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+}
+
+.gallery-swiper-caption .slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-swiper-caption .slide-caption-text {
+    padding: var(--sp-20);
+    background: var(--white);
+    text-align: center;
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    color: var(--c-color);
+    line-height: var(--lh-15);
+    min-height: clamp(50px, 5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-swiper-caption .swiper-button-prev,
+.gallery-swiper-caption .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+    top: clamp(175px, 20vw, 250px);
+}
+
+.gallery-swiper-caption .swiper-button-prev:after,
+.gallery-swiper-caption .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.gallery-swiper-caption .swiper-pagination-bullet-active {
+    background: var(--gray-800);
+}
+
+/* ==================== 
+   Button Styles
+   ==================== */
+
+/* 버튼 스타일 1: 기본 원형 (현재 사용중) */
+.btn-style-circle .swiper-button-prev,
+.btn-style-circle .swiper-button-next,
+.gallery-swiper-basic .swiper-button-prev,
+.gallery-swiper-basic .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+    border-radius: 50%;
+}
+
+.btn-style-circle .swiper-button-prev:after,
+.btn-style-circle .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+/* 버튼 스타일 2: 화살표만 (배경 없음) */
+.btn-style-arrow-only .swiper-button-prev,
+.btn-style-arrow-only .swiper-button-next {
+    color: var(--gray-800);
+    background: transparent;
+    width: clamp(36px, 3vw, 44px);
+    height: clamp(36px, 3vw, 44px);
+}
+
+.btn-style-arrow-only .swiper-button-prev:after,
+.btn-style-arrow-only .swiper-button-next:after {
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 900;
+}
+
+.btn-style-arrow-only .swiper-button-prev:hover,
+.btn-style-arrow-only .swiper-button-next:hover {
+    color: var(--black);
+}
+
+/* 버튼 스타일 3: 사각형 배경 */
+.btn-style-square .swiper-button-prev,
+.btn-style-square .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.7);
+    width: clamp(40px, 3.5vw, 50px);
+    height: clamp(40px, 3.5vw, 50px);
+    border-radius: var(--sp-8);
+}
+
+.btn-style-square .swiper-button-prev:after,
+.btn-style-square .swiper-button-next:after {
+    font-size: clamp(18px, 1.8vw, 22px);
+}
+
+/* 버튼 스타일 4: 얇은 원형 */
+.btn-style-thin-circle .swiper-button-prev,
+.btn-style-thin-circle .swiper-button-next {
+    color: var(--gray-800);
+    background: var(--white);
+    width: clamp(40px, 3.5vw, 50px);
+    height: clamp(40px, 3.5vw, 50px);
+    border-radius: 50%;
+    border: 2px solid var(--gray-300);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn-style-thin-circle .swiper-button-prev:after,
+.btn-style-thin-circle .swiper-button-next:after {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.btn-style-thin-circle .swiper-button-prev:hover,
+.btn-style-thin-circle .swiper-button-next:hover {
+    border-color: var(--gray-800);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 버튼 스타일 5: 세로 긴 바 형태 */
+.btn-style-bar .swiper-button-prev,
+.btn-style-bar .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.6);
+    width: clamp(32px, 3vw, 40px);
+    height: clamp(60px, 6vw, 80px);
+    border-radius: 0;
+}
+
+.btn-style-bar .swiper-button-prev:after,
+.btn-style-bar .swiper-button-next:after {
+    font-size: clamp(18px, 2vw, 24px);
+}
+
+.btn-style-bar .swiper-button-prev {
+    left: 0;
+}
+
+.btn-style-bar .swiper-button-next {
+    right: 0;
+}
+
+/* 버튼 스타일 6: 외곽선만 */
+.btn-style-outline .swiper-button-prev,
+.btn-style-outline .swiper-button-next {
+    color: var(--gray-800);
+    background: transparent;
+    width: clamp(40px, 3.5vw, 48px);
+    height: clamp(40px, 3.5vw, 48px);
+    border: 2px solid var(--gray-800);
+    border-radius: 50%;
+}
+
+.btn-style-outline .swiper-button-prev:after,
+.btn-style-outline .swiper-button-next:after {
+    font-size: clamp(14px, 1.5vw, 18px);
+}
+
+.btn-style-outline .swiper-button-prev:hover,
+.btn-style-outline .swiper-button-next:hover {
+    background: var(--gray-800);
+    color: var(--white);
+}
+
+/* 버튼 스타일 7: 작은 원형 */
+.btn-style-small .swiper-button-prev,
+.btn-style-small .swiper-button-next {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.5);
+    width: clamp(28px, 2.5vw, 36px);
+    height: clamp(28px, 2.5vw, 36px);
+    border-radius: 50%;
+}
+
+.btn-style-small .swiper-button-prev:after,
+.btn-style-small .swiper-button-next:after {
+    font-size: clamp(12px, 1.2vw, 16px);
+}
+
+/* ==================== 
+   Responsive Design
+   ==================== */
+@media (max-width: 1024px) {
+    .gallery-grid-masonry {
+        column-count: 2;
+    }
+    
+    .gallery-grid-4x4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-swiper-basic,
+    .gallery-swiper-thumbnail,
+    .gallery-grid-masonry,
+    .gallery-grid-3x3,
+    .gallery-grid-4x4,
+    .gallery-swiper-text-pagination-top,
+    .gallery-swiper-text-pagination-bottom,
+    .gallery-swiper-thumbnail-text,
+    .gallery-swiper-caption {
+        padding: var(--sp-32) var(--sp-16);
+    }
+    
+    .gallery-grid-masonry {
+        column-count: 1;
+        column-gap: var(--sp-12);
+    }
+    
+    .gallery-grid-masonry .masonry-item {
+        margin-bottom: var(--sp-12);
+    }
+    
+    .gallery-grid-3x3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--sp-12);
+    }
+    
+    .gallery-grid-4x4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--sp-8);
+    }
+    
+    /* Left/Right Title 반응형 */
+    .gallery-swiper-left-title,
+    .gallery-swiper-right-title {
+        flex-direction: column;
+        gap: 0;
+        padding: var(--sp-32) 0;
+    }
+    
+    .gallery-swiper-left-title .text-area,
+    .gallery-swiper-right-title .text-area {
+        flex: none;
+        width: 100%;
+        padding: var(--sp-32) var(--sp-20);
+        text-align: center;
+        order: 2;
+    }
+    
+    .gallery-swiper-left-title .swiper-area,
+    .gallery-swiper-right-title .swiper-area {
+        width: 100%;
+        order: 1;
+    }
+    
+    /* Text Pagination 반응형 - 가로 배열 유지 */
+    .gallery-swiper-text-pagination-top .text-pagination-top,
+    .gallery-swiper-text-pagination-bottom .text-pagination-bottom {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+    }
+    
+    /* 스크롤바 숨기기 */
+    .gallery-swiper-text-pagination-top .text-pagination-top::-webkit-scrollbar,
+    .gallery-swiper-text-pagination-bottom .text-pagination-bottom::-webkit-scrollbar {
+        display: none;
+    }
+    
+    /* 선은 계속 표시 */
+    .gallery-swiper-text-pagination-top .text-pagination-top::before,
+    .gallery-swiper-text-pagination-bottom .text-pagination-bottom::before,
+    .gallery-swiper-text-pagination-top .text-pagination-top::after,
+    .gallery-swiper-text-pagination-bottom .text-pagination-bottom::after {
+        display: block;
+    }
+    
+    .gallery-swiper-text-pagination-top .text-bullet,
+    .gallery-swiper-text-pagination-bottom .text-bullet {
+        flex: 0 0 auto;
+        min-width: clamp(70px, 20vw, 100px);
+        padding: 0 var(--sp-8);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-swiper-basic,
+    .gallery-swiper-thumbnail,
+    .gallery-swiper-text-pagination-top,
+    .gallery-swiper-text-pagination-bottom,
+    .gallery-swiper-thumbnail-text,
+    .gallery-swiper-caption {
+        padding: var(--sp-24) var(--sp-12);
+    }
+    
+    .gallery-grid-3x3,
+    .gallery-grid-4x4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-swiper-left-title .text-area,
+    .gallery-swiper-right-title .text-area {
+        padding: var(--sp-24) var(--sp-16);
+    }
+    
+    /* Text Pagination - 가로 배열 유지 */
+    .gallery-swiper-text-pagination-top .text-bullet,
+    .gallery-swiper-text-pagination-bottom .text-bullet {
+        flex: 0 0 auto;
+        min-width: clamp(60px, 22vw, 80px);
+    }
+    
+    .gallery-swiper-text-pagination-top .bullet-text,
+    .gallery-swiper-text-pagination-bottom .bullet-text {
+        font-size: clamp(0.7rem, 3vw, 0.85rem);
+    }
+    
+    .gallery-swiper-text-pagination-top .bullet-number,
+    .gallery-swiper-text-pagination-bottom .bullet-number {
+        width: clamp(24px, 8vw, 28px);
+        height: clamp(24px, 8vw, 28px);
+        font-size: clamp(0.75rem, 3vw, 0.875rem);
+    }
+}

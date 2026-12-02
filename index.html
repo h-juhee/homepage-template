@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <meta name="robots" content="index, follow">
+            <!-- EDIT: 검색엔진 소유 확인 코드 - 병원별 구글서치콘솔/네이버서치어드바이저에서 새로 발급 -->
+            <meta name="google-site-verification" content="">
+            <meta name="naver-site-verification" content="">
+        <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- EDIT: 병원 실제 도메인으로 교체 -->
+    <meta property="og:url" content="#">
+<meta property="og:site_name" content="[병원명]">
+
+    <!-- EDIT: 메인 카피 (검색결과/공유 미리보기에 노출되는 설명 문구) -->
+    <meta name="description" content="[병원명] — [메인 카피]. [서브 카피]">
+        <meta property="og:type" content="website">
+<meta property="og:title" content="[병원명] — [메인 카피]">
+        <meta property="og:description" content="[병원명] — [메인 카피]. [서브 카피]">
+                    <meta property="og:image" content="data/common/og-image.png">
+                            <link rel="shortcut icon" href="data/common/favicon.svg" type="image/x-icon">
+            
+    
+            <!-- EDIT: Google Analytics 4 - 원본 병원 계정의 추적 ID라서 제거했습니다. 배포 전 병원별 GA4 측정ID로 새로 연결하세요.
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-XXXXXXXXXX');
+            </script>
+            -->
+
+    <!-- EDIT: 페이지 제목 (병원명 + 메인 카피) -->
+    <title>[병원명] — [메인 카피]</title>
+
+            <!-- EDIT: 병원 실제 도메인으로 교체 -->
+            <link rel="canonical" href="#">
+
+    <!-- 원본 CMS(그누보드5) 잔재: common.js가 g5_is_mobile 등을 참조해서 정의는 유지, 값은 비움 -->
+    <script>
+        var g5_url       = "";
+        var g5_bbs_url   = "";
+        var g5_is_member = "";
+        var g5_is_admin  = "";
+        var g5_is_mobile = "";
+    </script>
+
+    <!-- ========================================== -->
+    <!-- CSS -->
+    <!-- ========================================== -->
+        <link rel="preload" as="image" fetchpriority="high" href="data/banner/main-banner-01.png" media="(min-width:993px)">
+    <link rel="preload" as="image" fetchpriority="high" href="data/banner/main-banner-01-mobile.png" media="(max-width:992px)">
+    <!-- [성능] 외부 CDN preconnect — DNS+TLS 핸드셰이크를 미리 시작해 직렬 지연 단축 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
+
+    <!-- 1. Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- newadmin.css(원본 관리자 대시보드 CSS, 공개 페이지에서 쓰는 클래스 0개) 제거함 -->
+
+    <!-- 2. SETTING.CSS -->
+    <link rel="stylesheet" href="css/setting.css">
+
+    <!-- 3. BASE_CORE.CSS -->
+    <link rel="stylesheet" href="css/base_core.css">
+
+    <!-- 4. 외부 라이브러리 CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap">
+    <!-- [성능] Pretendard dynamic-subset: 실제 쓰인 글자의 서브셋 woff2만 로드.
+         전체 5종(약 4.5MB) → 수백KB. font-family 이름은 "Pretendard" 그대로라 CSS 무수정. -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+    <!-- [성능] 손글씨체(원장명 장식용) dynamic-subset: 교보(woff 2MB 통짜) 대체.
+         나눔손글씨 미래나무, 쓰인 글자만 로드 → 2MB가 수KB로. font-family "NanumMiRaeNaMu". -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumMiRaeNaMu/subsets/NanumMiRaeNaMu-dynamic-subset.css">
+
+    <!-- 5. 그누보드 관리자 CSS -->
+    
+    <!-- 6. 커스텀 CSS -->
+    <!-- 레이아웃 핵심(렌더 차단 유지) -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sub.css">
+    <link rel="stylesheet" href="css/general.css">
+    <!-- 원본에는 진료과목 서브페이지(임플란트/자연치아/무통/심미/교정/소아)별 전용 CSS 6개가
+         여기서 로드됐지만, 이 템플릿은 홈페이지 1장짜리라 전부 미사용 상태라 제거했습니다.
+         서브페이지를 새로 만들 경우 original-clone/css/ 에서 필요한 것만 다시 가져오세요. -->
+            <link rel="stylesheet" href="css/tail.css">
+        <!-- [성능] 교보손글씨(2MB woff) → 손편지체 dynamic-subset 강제.
+             각 사이트 sub.css의 .kyobo는 사이트마다 내용이 달라 직접 못 고치므로,
+             공용 head에서 커스텀 CSS 전부 뒤에 오버라이드(동일 명시도+important, 나중 규칙 우선).
+             → sub.css 무수정으로 전 사이트에 손편지체 적용, 교보는 호출 0 = 다운로드 0. -->
+        <style>.kyobo{font-family:"NanumMiRaeNaMu"!important;}</style>
+        
+    <!-- ========================================== -->
+    <!-- JS -->
+    <!-- ========================================== -->
+    <script src="js/jquery-1.12.4.min.js"></script>
+    <script src="js/jquery-migrate-1.4.1.min.js"></script>
+    <script src="newjs/medi.js"></script>
+
+    <!-- Bootstrap JS -->
+    <!-- [defer] 독립 라이브러리 — 인라인 jQuery 의존 없음 -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- ───────────────────────────────────────────────
+         GSAP / Swiper 는 defer 미적용 (의도적).
+         페이지 본문 인라인(gsap.to / new Swiper)이 직접 호출하므로
+         defer 시 "not defined" 위험. 전환하려면 각 인라인을
+         DOMContentLoaded로 감싼 뒤 전수 테스트 필요.
+    ─────────────────────────────────────────────── -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+
+    <!-- Swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- AOS — [성능] defer 적용(렌더 차단 제거).
+         본문 인라인의 AOS.init()은 typeof 가드가 있어 라이브러리보다 먼저 불려도 안 깨짐.
+         단 그 경우 init이 누락될 수 있어, DOM 로드 완료 후 한 번 더 안전하게 init. -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+    window.addEventListener('DOMContentLoaded', function () {
+        if (typeof AOS !== 'undefined') { AOS.init(); }
+    });
+    </script>
+
+    <!-- CKEditor — [성능] 에디터가 실제 뜨는 페이지에서만 로드(약 175KB 절감).
+         글쓰기/수정/관리 경로 + 관리자에서만. 그 외(메인·진료·목록)에선 미로드.
+         경로 패턴에 빠진 곳이 있으면 거기서 에디터가 안 뜨므로, 에디터 쓰는 경로는 아래에 추가. -->
+    
+    
+<script src="js/common.js?ver=2304171"></script>
+<script src="js/wrest.js?ver=2304171"></script>
+</head>
+
+<body>
+
+<header class="u-pretendard position-fixed u-bg-white z-header w-100" id="site-header">
+
+    <!-- ── PC 헤더 ── -->
+    <div class="d-none d-xxl-flex w-100">
+
+        <!-- 헤더 바 -->
+        <div class="hd-bar d-flex align-items-stretch position-relative z-two u-bg-white w-100">
+
+            <!-- 로고: 좌측 고정 공백 -->
+            <div class="hd-side d-flex align-items-center u-px-32 u-bb-1  u-bc-gray-200">
+                <!-- EDIT: 병원 로고 -->
+                <a href="/" class="logo-link">
+                                            <img src="data/common/logo-header.svg" alt="[병원명]" style="max-height:40px; display:block;">
+                                    </a>
+            </div>
+
+            <!-- GNB: flex:1 채움 -->
+            <nav class="hd-nav d-flex align-items-center justify-content-center  u-bc-gray-200" style="border-bottom-width: 0.5px!important;">
+                <ul class="gnb d-flex align-items-stretch">
+                                                                    <li class="gnb-item"
+                            data-index="0">
+                            <a href="/#mainIntro"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                치과소개                            </a>
+                                                    </li>
+                                                                    <li class="gnb-item has-dropdown"
+                            data-index="1">
+                            <a href="/#special"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                특화진료                             </a>
+                                                            <div class="gnb-dropdown" aria-hidden="true">
+                                    <div class="gnb-dropdown-panel u-bg-white u-round-8">
+                                                                                    <a href="#"
+                                                class="gnb-sub-link">
+                                                [특화진료 2 - 이름]                                            </a>
+                                                                                    <a href="#"
+                                                class="gnb-sub-link">
+                                                [특화진료 1 - 이름]                                            </a>
+                                                                            </div>
+                                </div>
+                                                    </li>
+                                                                    <li class="gnb-item"
+                            data-index="2">
+                            <a href="/#treatment"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                진료과목                            </a>
+                                                    </li>
+                                                                    <li class="gnb-item"
+                            data-index="3">
+                            <a href="/#equipment"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                장비소개                            </a>
+                                                    </li>
+                                                                    <li class="gnb-item"
+                            data-index="4">
+                            <a href="/#place"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                둘러보기                            </a>
+                                                    </li>
+                                                                    <li class="gnb-item"
+                            data-index="5">
+                            <a href="#"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                임상사례                            </a>
+                                                    </li>
+                                                                    <li class="gnb-item"
+                            data-index="6">
+                            <a href="#"
+                                class="gnb-link c-fs-16 fw-500 u-ls-10">
+                                문의하기                            </a>
+                                                    </li>
+                                    </ul>
+            </nav>
+
+            <!-- 슬라이더 -->
+            <div class="hd-side d-flex align-items-center justify-content-end u-px-32 u-bb- u-bc-gray-200">
+
+                <!-- EDIT: 대표 전화번호 -->
+                <div class="promo-slider">
+                    <div class="promo-content u-bg-white">
+                        <div
+                            class="promo-item c-fs-16 fw-400 u-gap-4 u-ls-10 text-center">
+                            <img src="images/call.svg" alt="" />
+                            <span class="u-txt-white fw-bold">[대표전화번호]</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 메가메뉴 -->
+        <div class="mega-menu position-absolute w-100 u-bg-white d-none" id="megaMenu" aria-hidden="true">
+            <div class="d-flex w-100 align-items-stretch">
+
+                <!-- 좌측 공백 -->
+                <div class="hd-side"></div>
+
+                <!-- 메가 컬럼들 -->
+                <div class="mega-inner d-flex">
+                                            <div class="mega-col" data-col="0">
+                                                    </div>
+                                            <div class="mega-col" data-col="1">
+                                                            <a href="#"
+                                    class="mega-sub-link">
+                                    [특화진료 2 - 이름]                                </a>
+                                                            <a href="#"
+                                    class="mega-sub-link">
+                                    [특화진료 1 - 이름]                                </a>
+                                                    </div>
+                                            <div class="mega-col" data-col="2">
+                                                    </div>
+                                            <div class="mega-col" data-col="3">
+                                                    </div>
+                                            <div class="mega-col" data-col="4">
+                                                    </div>
+                                            <div class="mega-col" data-col="5">
+                                                    </div>
+                                            <div class="mega-col" data-col="6">
+                                                    </div>
+                                    </div>
+
+                <!-- 우측 공백 -->
+                <div class="hd-side"></div>
+            </div>
+        </div>
+
+        <!-- 오버레이 -->
+        <!-- <div class="header-overlay" id="headerOverlay"></div> -->
+    </div>
+
+    <!-- ── 모바일 헤더 ── -->
+    <div class="d-flex d-xxl-none justify-content-between align-items-center u-p-20 u-bb-1 u-b-solid u-bc-gray-200">
+        <a href="#">
+                            <img src="data/common/logo-header.svg" alt="[병원명]" style="max-height:40px; display:block;">
+                    </a>
+        <button class="u-bd-n u-bg-transparent u-txt-dark    d-flex align-items-center justify-content-center"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileMenuHeader" style="width:36px;height:36px;">
+            <span class="material-symbols-outlined c-fs-28">menu</span>
+        </button>
+    </div>
+
+    <!-- 모바일 Offcanvas -->
+    <div class="offcanvas offcanvas-end u-bg-main" id="mobileMenuHeader">
+        <div class="offcanvas-header justify-content-end u-py-24 u-px-20">
+            <button type="button" class="u-bg-sub u-bd-n d-flex align-items-center justify-content-center"
+                style="width:32px;height:32px;" data-bs-dismiss="offcanvas">
+                <span class="material-symbols-outlined u-txt-white c-fs-22">close</span>
+            </button>
+        </div>
+        <div class="offcanvas-body u-p-0">
+            <ul style="list-style:none;margin:0;padding:0;">
+                       <li>
+        <a href="/#mainIntro"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>치과소개</span>
+                    </a>
+            </li>
+        <li>
+        <a href="/#special"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            data-bs-toggle="collapse" data-bs-target="#mob-sub-1">
+            <span>특화진료 </span>
+                            <i class="bi bi-chevron-down c-fs-14"></i>
+                    </a>
+                    <ul class="collapse" id="mob-sub-1"
+                style="list-style:none;margin:0;padding:0;background:var(--sub-color);">
+                                    <li>
+                        <a href="#"
+                            class="mob-menu-link d-flex align-items-center u-px-30 u-py-10 c-fs-18 u-ls-10 u-txt-gray-300">
+                            [특화진료 2 - 이름]                        </a>
+                    </li>
+                                    <li>
+                        <a href="#"
+                            class="mob-menu-link d-flex align-items-center u-px-30 u-py-10 c-fs-18 u-ls-10 u-txt-gray-300">
+                            [특화진료 1 - 이름]                        </a>
+                    </li>
+                            </ul>
+            </li>
+        <li>
+        <a href="/#treatment"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>진료과목</span>
+                    </a>
+            </li>
+        <li>
+        <a href="/#equipment"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>장비소개</span>
+                    </a>
+            </li>
+        <li>
+        <a href="/#place"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>둘러보기</span>
+                    </a>
+            </li>
+        <li>
+        <a href="#"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>임상사례</span>
+                    </a>
+            </li>
+        <li>
+        <a href="#"
+            class="mob-menu-link d-flex justify-content-between align-items-center u-px-30 u-py-14 t-fs-20 fw-400 u-ls-10 u-txt-white"
+            >
+            <span>문의하기</span>
+                    </a>
+            </li>
+            </ul>
+        </div>
+    </div>
+
+</header>
+<script>
+(function() {
+    var offcanvasEl = document.getElementById('mobileMenuHeader');
+    if (!offcanvasEl) return;
+
+    document.querySelectorAll('#mobileMenuHeader .mob-menu-link').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            // 아코디언 토글용(자식 메뉴 펼치기)은 닫지 않음
+            if (link.hasAttribute('data-bs-toggle')) return;
+
+            var href = link.getAttribute('href');
+            // href 없거나 빈 값이면 아무것도 안 함
+            if (!href || href === '#') {
+                e.preventDefault();
+                return;
+            }
+
+            e.preventDefault();
+
+            // offcanvas 인스턴스 가져와서 닫기
+            var oc = bootstrap.Offcanvas.getInstance(offcanvasEl) || new bootstrap.Offcanvas(offcanvasEl);
+            oc.hide();
+
+            // 닫힌 뒤 이동 (transition 끝나고)
+            offcanvasEl.addEventListener('hidden.bs.offcanvas', function handler() {
+                offcanvasEl.removeEventListener('hidden.bs.offcanvas', handler);
+                window.location.href = href;
+            });
+        });
+    });
+})();
+</script>
+<script>
+    (function() {
+        const header = document.getElementById('site-header');
+        // const overlay = document.getElementById('headerOverlay');
+        const gnbItems = document.querySelectorAll('.gnb-item');
+        let closeTimer = null;
+
+        function openNav(item) {
+            clearTimeout(closeTimer);
+            gnbItems.forEach(el => el.classList.remove('is-hover'));
+            item.classList.add('is-hover');
+            header.classList.add('is-mega-open');
+            // if (overlay) overlay.classList.add('is-show');
+
+            const dropdown = item.querySelector('.gnb-dropdown');
+            if (dropdown) dropdown.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeNav() {
+            closeTimer = setTimeout(() => {
+                header.classList.remove('is-mega-open');
+                // if (overlay) overlay.classList.remove('is-show');
+                gnbItems.forEach(el => {
+                    el.classList.remove('is-hover');
+                    const dropdown = el.querySelector('.gnb-dropdown');
+                    if (dropdown) dropdown.setAttribute('aria-hidden', 'true');
+                });
+            }, 120);
+        }
+
+        function forceClose() {
+            clearTimeout(closeTimer);
+            header.classList.remove('is-mega-open');
+            // if (overlay) overlay.classList.remove('is-show');
+            gnbItems.forEach(el => {
+                el.classList.remove('is-hover');
+                const dropdown = el.querySelector('.gnb-dropdown');
+                if (dropdown) dropdown.setAttribute('aria-hidden', 'true');
+            });
+        }
+
+        gnbItems.forEach((item) => {
+            item.addEventListener('mouseenter', () => openNav(item));
+            item.addEventListener('mouseleave', closeNav);
+        });
+
+        // if (overlay) overlay.addEventListener('click', forceClose);
+    })();
+</script>
+
+<script>
+    if (typeof AOS !== 'undefined' && !window.aosInitialized) {
+        AOS.init();
+        window.aosInitialized = true;
+    }
+</script>
+<!-- <script>
+const header = document.getElementById('site-header');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY === 0) {
+        header.style.transform = 'translateY(-100%)';
+    } else {
+        header.style.transform = 'translateY(0)';
+    }
+});
+
+if (window.scrollY === 0) header.style.transform = 'translateY(-100%)';
+</script> -->
+
+<script>
+    const header = document.getElementById('site-header');
+
+    const updateMargin = () => {
+        const height = header.offsetHeight;
+        document.documentElement.style.setProperty('--header-height', `${height}px`);
+    };
+
+    const headerBottom = document.querySelector('#site-header').getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--header-height', `${headerBottom}px`);
+
+    updateMargin();
+    window.addEventListener('resize', updateMargin);
+</script>
+
+<div id="google_translate_element" style="display:none;"></div>
+<!-- 갤러리 CSS/JS -->
+<link rel="stylesheet" href="page/gallery.css">
+<script src="page/gallery.js"></script>
+
+<!-- 팝업 -->
+<script>console.log('현재 설정 모드: general');</script><script>console.log('활성화된 팝업 개수: 1개');</script>        <div id="nw_pop_1"
+            style="position:fixed; top:100px; left:0px; z-index:10000; border:1px solid #ddd; background:#fff; box-shadow:0 10px 20px rgba(0,0,0,0.2); border-radius:8px; overflow:hidden;">
+
+                                <div style="line-height:0; width:500px; height:500px;">
+                    
+                                            <img src="data/popup/popup-01.jpg"
+                            alt="팝업"
+                            style="display:block; width:500px; height:500px; object-fit:cover;"
+                            onerror="handleImageError(this, 1, '1782374213_6a3cdf45379a8.jpg');">
+                    
+                            </div>
+    
+    <div style="background:#222; color:#fff; padding:12px; text-align:right; font-size:12px;">
+        <a href="javascript:void(0);" onclick="close_popup('1', 1); return false;" style="color:#fff; text-decoration:none;">오늘 하루 열지 않기</a>
+        <span style="margin:0 10px; opacity:0.3;">|</span>
+        <a href="javascript:void(0);" onclick="close_popup('1', 0); return false;" style="color:#fff; font-weight:700; text-decoration:none;">닫기</a>
+    </div>
+    </div>
+
+<script>
+    function close_popup(id, expire) {
+        if (expire) {
+            var date = new Date();
+            date.setHours(23, 59, 59, 999);
+            document.cookie = "ck_pop_" + id + "=1; path=/; expires=" + date.toUTCString();
+        }
+        var el = document.getElementById('nw_pop_' + id);
+        if (el) {
+            el.style.display = 'none';
+            setTimeout(function() {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 100);
+        }
+    }
+</script>
+
+<script>
+    function handleImageError(img, popupId, filename) {
+        console.error('❌ 로드 실패 - ID: ' + popupId);
+        img.parentElement.innerHTML = '<div style="padding:20px; text-align:center; color:#c62828;">이미지 로드 실패</div>';
+    }
+    // 페이지 로드 시 쿠키를 체크하여 이미 닫은 팝업이면 숨김 처리
+window.addEventListener('DOMContentLoaded', function() {
+            if (document.cookie.indexOf('ck_pop_1=1') !== -1) {
+            // 슬라이드 모드인 경우 전체 레이어 숨김
+            var overlay = document.getElementById('pop_modal_overlay');
+            if (overlay) overlay.style.display = 'none';
+            
+            // 일반 모드인 경우 해당 ID 숨김
+            var singlePop = document.getElementById('nw_pop_1');
+            if (singlePop) singlePop.style.display = 'none';
+        }
+    });
+</script>
+<script>
+if (window.innerWidth <= 640) {
+    document.querySelectorAll('[id^="nw_pop_"]').forEach(function(el) {
+        el.style.width = '98vw';
+        el.style.left = '1vw';
+        el.querySelectorAll('*').forEach(function(child) {
+            child.style.width = '100%';
+            child.style.height = 'auto';
+        });
+    });
+}
+</script>
+
+<!-- ============================================ -->
+<!-- 메인 콘텐츠 -->
+<!-- ============================================ -->
+<main class="u-pretendard">
+
+    <style>
+        #firstSlide {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #firstSlide video {
+            width: 100%;
+        }
+
+        .fs-swiper,
+        .fs-swiper .swiper-wrapper,
+        .fs-swiper .swiper-slide {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fs-swiper .swiper-slide {
+            overflow: hidden;
+        }
+
+        .fs-bg {
+            position: absolute;
+            inset: -8%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            /* animation 없음 — JS가 직접 제어 */
+        }
+
+        @media screen and (max-width: 992px) {
+            #firstSlide {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: 1 / 1;
+            }
+
+            #firstSlide video {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+            }
+        }
+    </style>
+
+    <h1 class="u-op-0 position-absolute" style="top:0; left: 0; z-index: -1;">
+        [병원명]
+    </h1>
+
+    <!-- ============================================ -->
+    <!-- 영상슬라이드느낌 -->
+    <!-- ============================================ -->
+    <section id="firstSlide" class="position-relative">
+        <div class="swiper fs-swiper">
+            <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-01.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-02.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-03.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-04.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-05.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-06.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-07.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-08.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-09.png');"></div>
+                    </div>
+                                    <div class="swiper-slide">
+                        <div class="fs-bg" style="background-image:url('images/photos/hero-slide-10.png');"></div>
+                    </div>
+                            </div>
+        </div>        
+        <div class="position-absolute w-100 d-flex flex-column justify-content-center align-items-center h-100" style="top: 0; left: 0; background: rgba(0,0,0,0.3); z-index: 2">
+            <img class="u-mb-30" src="images/logo-mark.svg" alt="">
+            <!-- EDIT: 메인 비주얼 문구 -->
+            <h2 class="u-txt-white t-fs-46 t-fs-44-sm text-center fw-400 u-lh-14 u-ls-15">
+                [메인 카피 1줄] <br>
+                <span class="fw-600 u-txt-point">[메인 카피 강조 문구]</span>
+            </h2>
+            <p class="u-txt-white t-fs-22 text-center fw-400 u-lh-16 u-mt-32" style="letter-spacing:-1px;">
+                [서브 카피 1줄] <br>
+                [서브 카피 2줄] <br>
+                [서브 카피 3줄]
+            </p>
+        </div>
+    </section>
+
+    <style>
+        #firstSlide {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .fs-swiper,
+        .fs-swiper .swiper-wrapper,
+        .fs-swiper .swiper-slide {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fs-swiper .swiper-slide {
+            overflow: hidden;
+        }
+
+        .fs-bg {
+            position: absolute;
+            inset: -8%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            /* animation 없음 — JS가 직접 제어 */
+        }
+
+        @media screen and (max-width: 992px) {
+            #firstSlide {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+
+    <script>
+        (function() {
+            var HOLD = 5000; // 슬라이드 유지 ms
+            var FADE = 1500; // crossfade ms
+            var ZOOM_DUR = 7000; // zoom 총 시간 ms (HOLD+FADE보다 길게 → 중간에 끊김 없음)
+            var FROM = 1.08;
+            var TO = 1.0;
+
+            var rafId = null;
+            var startTs = null;
+
+            /* 특정 슬라이드 bg를 즉시 FROM으로 세팅 */
+            function setBg(slide, scale) {
+                var bg = slide && slide.querySelector('.fs-bg');
+                if (bg) bg.style.transform = 'scale(' + scale + ')';
+            }
+
+            /* rAF 루프로 현재 active 슬라이드 zoom-in */
+            function startZoom(slide) {
+                if (rafId) cancelAnimationFrame(rafId);
+                startTs = null;
+
+                // 시작 전 FROM으로 초기화 (transform만, display/opacity 건드리지 않음)
+                setBg(slide, FROM);
+
+                function tick(ts) {
+                    if (!startTs) startTs = ts;
+                    var elapsed = ts - startTs;
+                    var progress = Math.min(elapsed / ZOOM_DUR, 1);
+                    // ease-out cubic
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    var scale = FROM + (TO - FROM) * eased;
+                    setBg(slide, scale);
+                    if (progress < 1) rafId = requestAnimationFrame(tick);
+                }
+                rafId = requestAnimationFrame(tick);
+            }
+
+            var swiper = new Swiper('.fs-swiper', {
+                effect: 'fade',
+                fadeEffect: {
+                    crossFade: true
+                },
+                loop: true,
+                speed: FADE,
+                autoplay: {
+                    delay: HOLD,
+                    disableOnInteraction: false
+                },
+                on: {
+                    afterInit: function() {
+                        // 모든 슬라이드 bg FROM으로 초기화
+                        this.slides.forEach(function(s) {
+                            setBg(s, FROM);
+                        });
+                        startZoom(this.slides[this.activeIndex]);
+                    },
+                    slideChangeTransitionEnd: function() {
+                        // fade 완전히 끝난 후 새 슬라이드 zoom 시작
+                        // 이전 슬라이드 bg는 FROM으로 리셋 (보이지 않는 상태에서)
+                        var self = this;
+                        self.slides.forEach(function(s, i) {
+                            if (i !== self.activeIndex) setBg(s, FROM);
+                        });
+                        startZoom(self.slides[self.activeIndex]);
+                    },
+                },
+            });
+        })();
+    </script>
+
+
+    <!-- ============================================ -->
+    <!-- 메인 슬라이드 -->
+    <!-- ============================================ -->
+    <section id="mainSlide" class="w-100">
+        <div class="swiper h-100" id="swiper-main">
+            <div class="swiper-wrapper h-100">
+                                    <div class="swiper-slide d-flex align-items-end align-items-md-center justify-content-start"
+                        data-bg-web="data/banner/main-banner-01.png"
+                        data-bg-mobile="data/banner/main-banner-01-mobile.png"
+                        data-type="image"
+                        data-pos-web="justify-content-start"
+                        data-pos-mob="justify-content-start"
+                        style="background-image:url('data/banner/main-banner-01.png');background-size:cover;background-position:center;"
+                        >
+
+                        
+                        <!-- 웹 텍스트 -->
+                        <div class="slide-content slide-content-web u-fluid mx-auto"
+                            style="position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                        <!-- 모바일 텍스트 (992px 이하에서만 표시) -->
+                        <div class="slide-content slide-content-mob u-fluid mx-auto"
+                            style="display:none;position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                    </div>
+                                    <div class="swiper-slide d-flex align-items-end align-items-md-center justify-content-start"
+                        data-bg-web="data/banner/main-banner-02.png"
+                        data-bg-mobile="data/banner/main-banner-02-mobile.png"
+                        data-type="image"
+                        data-pos-web="justify-content-start"
+                        data-pos-mob="justify-content-start"
+                        style="background-image:url('data/banner/main-banner-02.png');background-size:cover;background-position:center;"
+                        >
+
+                        
+                        <!-- 웹 텍스트 -->
+                        <div class="slide-content slide-content-web u-fluid mx-auto"
+                            style="position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                        <!-- 모바일 텍스트 (992px 이하에서만 표시) -->
+                        <div class="slide-content slide-content-mob u-fluid mx-auto"
+                            style="display:none;position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                    </div>
+                                    <div class="swiper-slide d-flex align-items-end align-items-md-center justify-content-start"
+                        data-bg-web="data/banner/main-banner-03.png"
+                        data-bg-mobile="data/banner/main-banner-03-mobile.png"
+                        data-type="image"
+                        data-pos-web="justify-content-start"
+                        data-pos-mob="justify-content-start"
+                        style="background-image:url('data/banner/main-banner-03.png');background-size:cover;background-position:center;"
+                        >
+
+                        
+                        <!-- 웹 텍스트 -->
+                        <div class="slide-content slide-content-web u-fluid mx-auto"
+                            style="position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                        <!-- 모바일 텍스트 (992px 이하에서만 표시) -->
+                        <div class="slide-content slide-content-mob u-fluid mx-auto"
+                            style="display:none;position:relative;z-index:2;"
+                            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                                                                                                                                        </div>
+
+                    </div>
+                            </div>
+            <div class="swiper-pagination"></div>
+            <!-- 커스텀 네비게이션 (슬라이드 번호 + 프로그레스바 + 이전/다음) -->
+        </div>
+    </section>
+    <!-- 커스텀 네비게이션 스크립트 -->
+    <!-- 기본 스크립트 -->
+    <script>
+        const swiperMain = new Swiper("#swiper-main", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            effect: 'slide',
+            loop: true,
+            speed: 600,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+                renderBullet: function(index, className) {
+                    return '<span class="' + className + '"></span>';
+                },
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            on: {
+                slideChange: function() {
+                    AOS.refresh();
+                },
+                // ↓ Swiper 렌더 완료 후 배너 적용
+                afterInit: function() {
+                    applyBanner();
+                },
+            },
+        });
+
+        // ==========================================
+        // 배너 웹/모바일 이미지 & 텍스트 전환
+        // ==========================================
+        function applyBanner() {
+            var isMob = window.innerWidth <= 992;
+            document.querySelectorAll('#swiper-main .swiper-slide[data-bg-web]').forEach(function(slide) {
+                // 이미지 교체
+                var web = slide.dataset.bgWeb;
+                var mob = slide.dataset.bgMobile;
+                slide.style.backgroundImage = 'url(' + (isMob && mob ? mob : web) + ')';
+
+                // 텍스트 블록 교체
+                var wEl = slide.querySelector('.slide-content-web');
+                var mEl = slide.querySelector('.slide-content-mob');
+                var hasMobText = mEl && mEl.children.length > 0;
+
+                if (isMob && hasMobText) {
+                    if (wEl) wEl.style.display = 'none';
+                    if (mEl) mEl.style.display = 'block';
+                    slide.className = slide.className.replace(/justify-content-\S+|text-center|text-end/g, '').trim() +
+                        ' ' + (slide.dataset.posMob || '');
+                } else {
+                    if (wEl) wEl.style.display = 'block';
+                    if (mEl) mEl.style.display = 'none';
+                    slide.className = slide.className.replace(/justify-content-\S+|text-center|text-end/g, '').trim() +
+                        ' ' + (slide.dataset.posWeb || '');
+                }
+            });
+        }
+
+        applyBanner();
+        window.addEventListener('resize', applyBanner);
+    </script>
+    <style>
+        #mainSlide .swiper-pagination {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 5vh;
+            display: flex;
+            justify-content: flex-start;
+            /* 왼쪽 정렬 (텍스트 위치에 맞춤) */
+            align-items: center;
+            gap: 8px;
+            width: auto;
+            /* 콘텐츠 영역과 맞추려면 u-fluid 컨테이너 좌측 여백만큼 padding */
+            z-index: 10;
+        }
+
+        #mainSlide .swiper-pagination-bullet {
+            width: 28px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, .45);
+            /* 비활성 */
+            opacity: 1;
+            margin: 0 !important;
+            transition: width .35s ease, background .35s ease;
+            cursor: pointer;
+        }
+
+        #mainSlide .swiper-pagination-bullet-active {
+            width: 48px;
+            /* 활성 시 길게 */
+            background: linear-gradient(90deg, #b5d33d, #6cb33f) !important;
+            /* 이미지 노란초록 그라데이션 */
+        }
+    </style>
+    <!-- ============================================ -->
+    <!-- 첫소개글                                    -->
+    <!-- ============================================ -->
+    <section id="mainIntro" class="u-py-150 u-py-80-sm" aria-label="병원 소개">
+        <div class="u-fluid-lg u-fluid-xl-sm">
+            <div class="u-px-120 u-px-20-sm">
+                <img class="w-100 u-pb-110 mx-auto" src="images/photos/main-visual-01.png" alt="병원 소개" />
+            </div>
+
+            <div
+                class="d-flex flex-column flex-lg-row justify-content-between align-items-start">
+                <!-- EDIT: 병원 소개 메인 카피 -->
+                <div class="u-mb-80-sm">
+                    <div class="u-pl-120 u-px-0-sm  u-pb-180 u-pb-40-sm">
+                        <h2 class="t-fs-52 fw-700 u-lh-14 u-ls-175 u-txt-main">
+                            [병원 소개 메인 카피],<br />
+                            <span class="u-txt-dark">[병원 소개 강조 문구]</span>
+                        </h2>
+                    </div>
+                    <img class="w-100" src="images/photos/main-visual-02.png" alt="[병원명]" />
+                </div>
+                <!-- EDIT: 대표원장 인사말 -->
+                <div class="u-pr-120 u-pr-20-sm">
+                    <h3 class="u-txt-gray-600 t-fs-32 fw-700 u-mb-60">
+                        안녕하세요. <br />
+                        <strong class="u-txt-dark fw-700">
+                            [병원명] 대표원장 [대표원장명]입니다.
+                        </strong>
+                    </h3>
+                    <p class="c-fs-18 fw-400 u-ls-10 u-txt-dark">
+                        [인사말 문단 1]<br /><br />
+
+                        [인사말 문단 2]<br /><br />
+
+                        [인사말 문단 3]<br />
+                        <mark class="fw-bold u-p-0 u-txt-main u-lh-16" style="padding: 0!important; background: linear-gradient(to top, #c0cfe2 50%, transparent 50%); background-color: transparent;">
+                            [강조 진료 철학 문구]</mark><br /><br />
+
+                        [인사말 문단 4]<br /><br />
+
+                        감사합니다.
+                        <br /><br />
+                    </p>
+                    <h4 class="u-notoserif c-fs-24 fw-400 u-ls-10 u-txt-dark">
+                        [대표원장명] <span class="c-fs-18">대표원장</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- 원장님                                         -->
+    <!-- ============================================ -->
+    <section id="doctor" class="position-relative u-fluid-xl u-px-20-sm u-pt-150 u-pt-80-sm" style="background-image: url('images/photos/doctor-bg-01.png'); background-size:cover; background-position: center;">
+        <div
+            class="d-flex justify-content-center align-items-end flex-column-reverse flex-lg-row">
+            <div class="w-100-sm u-pb-200 u-pb-40-sm">
+                <!-- EDIT: 대표원장 약력 -->
+                <div class="u-mb-36">
+                    <h2 class="u-txt- fw-500 t-fs-48 u-lh-13 u-ls-18">
+                        [원장 소개 메인 카피]<br />
+                        <strong class="fw-700">[원장 소개 강조 문구]</strong>
+                    </h2>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center u-gap-14 u-mb-24">
+                        <h3 class="u-txt-dark t-fs-36 fw-700 u-lh-15 u-ls-15">
+                            [대표원장명]                            <span class="u-txt-main t-fs-18 fw-600 u-lh-16 u-ml-8">
+                                [원장 전문 분야/직함]
+                            </span>
+                        </h3>
+                    </div>
+                    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start u-gap-120 u-gap-20-sm careerList">
+                        <ul>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [학력 1]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [학력/경력 2]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [자격/전문의 3]
+                            </li>
+                        </ul>
+                        <ul>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [수료 과정 1]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [수료 과정 2]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [수료 과정 3]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [수료 과정 4]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [수료 과정 5]
+                            </li>
+                            <br />
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [학회 정회원 1]
+                            </li>
+                            <li class="u-txt-dark c-fs-18 fw-400 u-lh-16">
+                                [학회 정회원 2]
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="u-mb-40-sm" style="z-index:1;">
+                <img class="w-max w-100-sm" src="images/photos/doctor-01.png" alt="대표원장 [대표원장명]" />
+            </div>
+            <!-- EDIT: 원장 출신 대학 로고 (현재는 원본의 연세대 로고 그래픽) -->
+            <div class="position-absolute" >
+                <img class="w-50-sm" src="images/university-logo.svg" alt="[출신 대학] 로고" style="z-index:-1;">
+            </div>
+        </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- 특화진료                                       -->
+    <!-- ============================================ -->
+    <section id="special" style="overflow-x:hidden;">
+        <div class="u-fluid-xl u-px-0-sm u-py-150 u-py-80-sm">
+            <div class="mx-auto text-center">
+                <!-- EDIT: 진료과목 -->
+                <p class="u-txt-dark c-fs-18 fw-500 u-lh-14 u-ls-18 u-mb-20 u-notoserif">
+                    SPECIALIZED TREATMENT
+                </p>
+                <h2
+                    class="u-txt-dark text-center t-fs-48 fw-500 u-lh-14 u-ls-15 u-mb-110 u-mb-60-sm">
+                    [특화진료 메인 카피] <br />
+                    <strong class="u-txt-main fw-700"> [특화진료 강조 문구] </strong>
+                </h2>
+            </div>
+            <div class="d-flex flex-column flex-lg-row u-gap-0-sm" id="double">
+                <div class="d-flex position-relative flex-column cursor-pointer align-items-center justify-content-center col-12 col-lg-6 flex-1 u-py-40-sm" id="painless" data-aos="fade-left" data-aos-duration="1000">
+                    <a class="w-100 h-100 d-flex justify-content-center align-items-center flex-column" href="#" role="button">
+                        <img src="images/photos/treatment-card-bg-01.png" class="position-absolute w-100 h-100" style="z-index: 1;top:0; bottom: 0; left: 0; right: 0;     object-fit: cover;" alt="">
+                        <div class="title w-100 position-relative">
+                            <p class="u-txt-white text-center c-fs-18 fw-400 u-lh-16 u-mb-8">
+                                [특화진료 1 - 서브 카피]
+                            </p>
+                            <h3 class="u-txt-white text-center t-fs-48 fw-700 u-lh-13 u-ls-18 u-mb-20-sm">
+                                [특화진료 1 - 이름]
+                            </h3>
+                        </div>
+                        <p class="text text-center u-txt-white c-fs-20 fw-400 u-lh-15 u-ls-10 u-px-20-sm position-relative">
+                           [특화진료 1 - 설명 문구]
+                        </p>
+                    </a>
+                </div>
+                <div class="d-flex position-relative flex-column cursor-pointer  align-items-center justify-content-center col-12 col-lg-6 flex-1  u-py-40-sm" id="navigation" data-aos="fade-right" data-aos-duration="1000">
+                    <a class="w-100 h-100 d-flex justify-content-center align-items-center flex-column" href="#" role="button">
+                        <img src="images/photos/treatment-card-bg-02.png" class="position-absolute w-100 h-100" style="z-index: 1;top:0; bottom: 0; left: 0; right: 0;     object-fit: cover;" alt="">
+                        <div class="title w-100 position-relative">
+                            <p class="u-txt-white text-center c-fs-18 fw-400 u-lh-16 u-mb-8">
+                                [특화진료 2 - 서브 카피]
+                            </p>
+                            <h3 class="u-txt-white text-center t-fs-48 fw-700 u-lh-13 u-ls-18 u-mb-20-sm">
+                                [특화진료 2 - 이름]
+                            </h3>
+                        </div>
+
+                        <p class="text text-center u-txt-white c-fs-20 fw-400 u-lh-15 u-ls-10 u-px-20-sm position-relative">
+                            [특화진료 2 - 설명 문구]
+                        </p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 약속                                         -->
+    <!-- ============================================ -->
+
+    <section>
+        <div class="u-fluid u-fluid-xl-sm u-py-150 u-py-80-sm">
+            <div class="mx-auto text-center">
+                <!-- EDIT: 병원 약속/강점 -->
+                <p class="u-txt-dark c-fs-18 fw-500 u-lh-14 u-ls-18 u-mb-20 u-notoserif">
+                    OUR PROMISE
+                </p>
+                <h2
+                    class="u-txt-dark text-center t-fs-52 fw-300 u-lh-14 u-ls-15 u-mb-110 u-mb-60-sm">
+                    [병원명] <br class="d-block d-lg-none"> <strong class="u-txt-main fw-700">4가지 약속</strong>
+                </h2>
+            </div>
+            <div class="d-flex flex-column u-gap-30">
+                <div class="d-flex flex-column flex-lg-row flex-wrap u-gap-20">
+                    <div class="col-12 col-lg-6 flex-1 u-px-48 u-py-40 u-bg-gray-100">
+                        <strong class="u-txt-main t-fs-24 fw-600 u-lh-16 u-mb-18">[약속 1 - 라벨]</strong>
+                        <h3 class="u-txt-dark t-fs-32 fw-600 u-lh-16 u-ls-12 u-mb-24">[약속 1 - 제목]</h3>
+                        <p class="c-fs-20 fw-400 u-txt-dark u-lh-16 u-ls-10 u-op-8">
+                            [약속 1 - 설명 문구]
+                        </p>
+                        <img class="w-100 u-mt-30" src="images/photos/promise-01.png" alt="">
+                    </div>
+                    <div class="col-12 col-lg-6 flex-1 u-px-48 u-py-40 u-bg-gray-100">
+                        <strong class="u-txt-main t-fs-24 fw-600 u-lh-16 u-mb-18">[약속 2 - 라벨]</strong>
+                        <h3 class="u-txt-dark t-fs-32 fw-600 u-lh-16 u-ls-12 u-mb-24">[약속 2 - 제목]</h3>
+                        <p class="c-fs-20 fw-400 u-txt-dark u-lh-16 u-ls-10 u-op-8">
+                            [약속 2 - 설명 문구]
+                        </p>
+                        <img class="w-100 u-mt-30" src="images/photos/promise-02.png" alt="">
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-lg-row flex-wrap u-gap-20">
+                    <div class="col-12 col-lg-6 flex-1 u-px-48 u-py-40 u-bg-gray-100">
+                        <strong class="u-txt-main t-fs-24 fw-600 u-lh-16 u-mb-18">[약속 3 - 라벨]</strong>
+                        <h3 class="u-txt-dark t-fs-32 fw-600 u-lh-16 u-ls-12 u-mb-24">[약속 3 - 제목]</h3>
+                        <p class="c-fs-20 fw-400 u-txt-dark u-lh-16 u-ls-10 u-op-8">
+                            [약속 3 - 설명 문구]
+                        </p>
+                        <img class="w-100 u-mt-30" src="images/photos/promise-03.png" alt="">
+                    </div>
+                    <div class="col-12 col-lg-6 flex-1 u-px-48 u-py-40 u-bg-gray-100">
+                        <strong class="u-txt-main t-fs-24 fw-600 u-lh-16 u-mb-18">[약속 4 - 라벨]</strong>
+                        <h3 class="u-txt-dark t-fs-32 fw-600 u-lh-16 u-ls-12 u-mb-24">[약속 4 - 제목]</h3>
+                        <p class="c-fs-20 fw-400 u-txt-dark u-lh-16 u-ls-10 u-op-8">
+                            [약속 4 - 설명 문구]
+                        </p>
+                        <img class="w-100 u-mt-30" src="images/photos/promise-04.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- 전문치료                                         -->
+    <!-- ============================================ -->
+    <section id="treatment">
+        <div class="u-py-150 u-py-80-sm" style="background-image: url('images/photos/treatment-section-bg.png'); background-size: cover; background-position: center;">
+            <div class="u-fluid u-fluid-xl-sm">
+                <div class="u-mb-110">
+                    <!-- EDIT: 진료과목 -->
+                    <p class="u-txt-white text-center c-fs-18 fw-500 u-lh-14 u-ls-18 u-mb-20 u-notoserif" style="text-transform: uppercase;">
+                        Specialty Treatment
+                    </p>
+                    <h2
+                        class="u-txt-white text-center t-fs-52 fw-700 u-lh-14 u-ls-15 u-mb-110 u-mb-60-sm">
+                        [진료과목 메인 카피],<br>
+                        <span class="u-txt-point">[진료과목 강조 문구]</span>
+                    </h2>
+                </div>
+                <div class="d-flex flex-column u-gap-20">
+                    <div class="d-flex flex-column flex-lg-row align-items-center u-gap-24">
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-01.png" alt="임플란트 치료, [특화진료 2 - 이름], 상악동 거상술, 뼈이식 임플란트, 가이드 임플란트" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-01.png" alt="[진료과목 1 - 세부 키워드]" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-02.png" alt="[진료과목 2 - 세부 키워드]" />
+                    <div class="d-flex flex-column flex-lg-row align-items-center u-gap-24">
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-03.png" alt="일반진료, 구강검진, 사랑니발치, 스케일링, 턱관절 치료" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-03.png" alt="[진료과목 3 - 세부 키워드]" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-04.png" alt="[진료과목 4 - 세부 키워드]" />
+                    <div class="d-flex flex-column flex-lg-row align-items-center u-gap-24">
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-05.png" alt="소아진료, 영유아 구강검진, 불소도포" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-05.png" alt="[진료과목 5 - 세부 키워드]" />
+                        <img class="w-50 w-100-sm flex-1" src="images/photos/treatment-06.png" alt="[진료과목 6 - 세부 키워드]" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================ -->
+    <!-- 정바                                         -->
+    <!-- ============================================ -->
+    <section id="equipment">
+        <div class="u-pl-fluid u-fluid-xl-sm u-py-150 u-py-80-sm">
+            <div class="u-fluid w-100-sm u-ml-0 d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end u-mb-60 u-p-0-sm u-pr-0-sm">
+                <div>
+                    <p class="u-notoserif c-fs-18 fw-500 u-lh-14 u-ls-10 u-mb-20">EQUIPMENT</p>
+                    <h2 class="u-txt-dark t-fs-48 fw-400 u-lh-14 u-ls-15">
+                        정밀함의 차이가 결과의 차이<br>
+                        <strong class="fw-700">오차 줄인 디지털 진단 장비</strong>
+                    </h2>
+                </div>
+                <div class="d-none d-lg-flex u-gap-10">
+                    <button class="swiper-btn-prev-eq u-bg-light u-py-18 u-px-36 u-bd-n cursor-pointer u-txt-sub t-fs-52" style="border-radius:4px;">
+                        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 1L1 9L9 17" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button class="swiper-btn-next-eq u-bg-sub u-py-18 u-px-36 u-bd-n cursor-pointer u-txt-light t-fs-52" style="border-radius:4px;"> <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L9 9L1 17" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></button>
+                </div>
+            </div>
+
+            
+            <div class="swiper swiper-equipment">
+                <!-- EDIT: 보유 장비 소개 -->
+                <div class="swiper-wrapper">
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-01.png"
+                        alt="[장비 1 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 1 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 1 - 설명]                </p>
+            </div>
+        </div>
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-02.png"
+                        alt="[장비 2 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 2 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 2 - 설명]                </p>
+            </div>
+        </div>
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-03.png"
+                        alt="[장비 3 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 3 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 3 - 설명]                </p>
+            </div>
+        </div>
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-04.png"
+                        alt="[장비 4 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 4 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 4 - 설명]                </p>
+            </div>
+        </div>
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-05.png"
+                        alt="[장비 5 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 5 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 5 - 설명]                </p>
+            </div>
+        </div>
+            <div class="swiper-slide">
+            <div class="eq-img-wrap d-flex justify-content-center align-items-center u-bg-light" style="aspect-ratio:4/3;">
+                                    <img class="w-100 h-100 u-obj-cover u-p-80 u-p-20-sm" src="data/equipment/equipment-06.png"
+                        alt="[장비 6 - 이름]">
+                            </div>
+            <div style="padding:20px 0 0;">
+                <h3 class="t-fs-28 fw-600 u-lh-14 u-ls-10 u-txt-dark u-mb-10">
+                    [장비 6 - 이름]                </h3>
+                <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-gray-800">
+                    [장비 6 - 설명]                </p>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        new Swiper('.swiper-equipment', {
+            slidesPerView: 2.5,
+            loopedSlides: 6,
+            loop: true,
+            spaceBetween: 54,
+            autoplay: {
+                delay: 10000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                prevEl: '.swiper-btn-prev-eq',
+                nextEl: '.swiper-btn-next-eq',
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1.2,
+                    spaceBetween: 16,
+                },
+                992: {
+                    slidesPerView: 2.8,
+                    spaceBetween: 24,
+                }
+            }
+        });
+    </script>
+    <!-- ============================================ -->
+    <!-- 둘러보기                                         -->
+    <!-- ============================================ -->
+    <section id="place">
+        <div class="u-py-150 u-py-80-sm u-bg-gray-100">
+            <div class="u-fluid u-fluid-xl-sm">
+                <div class="u-mb-110">
+                    <p class="u-txt-dark text-center c-fs-18 fw-500 u-lh-14 u-ls-18 u-mb-20 u-notoserif" style="text-transform: uppercase;">
+                        interior
+                    </p>
+                    <h2
+                        class="u-txt-dark text-center t-fs-48 fw-700 u-lh-14 u-ls-15 u-mb-110 u-mb-60-sm">
+                        치료가 끝나는 순간까지 <br>
+                        편안하게 머무실 수 있는 공간
+                    </h2>
+                </div>
+
+                
+                <div style="position:relative; border-radius:var(--sp-30); overflow:hidden;"">
+                    <!-- 스와이퍼 -->
+                    <div class="swiper swiper-hospital">
+                        <div class="swiper-wrapper">
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-01.png"
+                                        alt="안내데스크">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-02.png"
+                                        alt="대기실">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-03.png"
+                                        alt="상담실">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-04.png"
+                                        alt="진료실">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-05.png"
+                                        alt="CT실">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-06.png"
+                                        alt="수술실">
+                                </div>
+                                                            <div class="swiper-slide">
+                                    <img class="w-100 u-obj-cover d-block u-ratio-1-1-sm" src="data/interior/interior-07.png"
+                                        alt="파우더룸">
+                                </div>
+                                                    </div>
+                        <div class="swiper-button-prev align-items-center justify-content-center d-lg-none"></div>
+                        <div class="swiper-button-next  align-items-center justify-content-center d-lg-none"></div>
+                    </div>
+
+                    <!-- 탭 네비게이션 (페이지네이션 역할) -->
+                    <div class="d-flex position-absolute w-100" style="left:0;bottom:0; border-radius:0 0 var(--sp-30) var(--sp-30); overflow:hidden;">
+                        <!-- 데스크탑: 기존 탭 -->
+                        <div class="d-none d-lg-flex w-100">
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="0"
+                                    onclick="swiperHospital.slideToLoop(0)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    안내데스크                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="1"
+                                    onclick="swiperHospital.slideToLoop(1)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    대기실                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="2"
+                                    onclick="swiperHospital.slideToLoop(2)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    상담실                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="3"
+                                    onclick="swiperHospital.slideToLoop(3)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    진료실                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="4"
+                                    onclick="swiperHospital.slideToLoop(4)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    CT실                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="5"
+                                    onclick="swiperHospital.slideToLoop(5)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    수술실                                </button>
+                                                            <button class="hospital-tab-btn flex-1 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                    data-index="6"
+                                    onclick="swiperHospital.slideToLoop(6)"
+                                    style="border-right:1px solid rgba(255,255,255,0.1);">
+                                    파우더룸                                </button>
+                                                    </div>
+
+                        <!-- 모바일: 스와이퍼 탭 -->
+                        <div class="d-lg-none w-100 swiper swiper-hospital-tab">
+                            <div class="swiper-wrapper">
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="0"
+                                            onclick="swiperHospital.slideToLoop(0)">
+                                            안내데스크                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="1"
+                                            onclick="swiperHospital.slideToLoop(1)">
+                                            대기실                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="2"
+                                            onclick="swiperHospital.slideToLoop(2)">
+                                            상담실                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="3"
+                                            onclick="swiperHospital.slideToLoop(3)">
+                                            진료실                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="4"
+                                            onclick="swiperHospital.slideToLoop(4)">
+                                            CT실                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="5"
+                                            onclick="swiperHospital.slideToLoop(5)">
+                                            수술실                                        </button>
+                                    </div>
+                                                                    <div class="swiper-slide">
+                                        <button class="hospital-tab-btn-mob w-100 u-py-18 u-px-10 u-bd-n cursor-pointer c-fs-20 fw-400 z-two u-txt-white"
+                                            data-index="6"
+                                            onclick="swiperHospital.slideToLoop(6)">
+                                            파우더룸                                        </button>
+                                    </div>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .compare-table {
+            border-collapse: separate !important;
+            border-spacing: 0 10px !important;
+            width: calc(100% - 20px) !important;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding-top: var(--sp-24) !important;
+            padding-bottom: var(--sp-24) !important;
+            border-spacing: 10px 10px;
+            /* 가로 세로 */
+        }
+
+        .compare-table th.u-bg-gray-300 {
+            background-color: var(--gray-300) !important;
+        }
+
+        .compare-table th.u-bg-dark {
+            background-color: var(--dark) !important;
+        }
+
+        .compare-table th.u-bg-main {
+            background-color: var(--main-color) !important;
+        }
+
+        .compare-table th.u-txt-white {
+            color: #fff !important;
+        }
+
+        .compare-table th.u-txt-dark {
+            color: var(--dark) !important;
+        }
+
+        .compare-table td.u-txt-dark {
+            color: var(--dark) !important;
+        }
+
+        .compare-table td.u-txt-main {
+            color: var(--main-color) !important;
+        }
+
+        .compare-table td.u-bg-gray-100 {
+            background-color: var(--gray-100) !important;
+        }
+
+        .compare-table td.u-bg-light {
+            background-color: var(--light) !important;
+        }
+
+        .compare-table th.u-round-16,
+        .compare-table td.u-round-16 {
+            border-radius: var(--sp-16) !important;
+        }
+
+        @media (max-width: 992px) {
+
+            .compare-table colgroup col:first-child,
+            .compare-table thead tr th:first-child,
+            .compare-table tbody tr td:first-child {
+                display: none;
+            }
+
+            .compare-table colgroup col:nth-child(2),
+            .compare-table colgroup col:nth-child(3) {
+                width: 50% !important;
+            }
+        }
+    </style>
+
+
+    <script>
+        var swiperHospitalTab = new Swiper('.swiper-hospital-tab', {
+            slidesPerView: 1,
+            loop: false,
+            centeredSlides: true,
+        });
+
+        var swiperHospital = new Swiper('.swiper-hospital', {
+            slidesPerView: 1,
+            loop: true,
+            navigation: {
+                prevEl: '.swiper-hospital .swiper-button-prev',
+                nextEl: '.swiper-hospital .swiper-button-next',
+            },
+            autoplay: {
+                delay: 7000,
+                disableOnInteraction: false,
+            },
+            on: {
+                slideChange: function() {
+                    var idx = this.realIndex;
+
+                    // 데스크탑 탭
+                    document.querySelectorAll('.hospital-tab-btn').forEach(function(btn, i) {
+                        btn.classList.toggle('active', i === idx);
+                    });
+
+                    // 모바일 탭
+                    document.querySelectorAll('.hospital-tab-btn-mob').forEach(function(btn, i) {
+                        btn.classList.toggle('active', i === idx);
+                    });
+                    if (swiperHospitalTab) swiperHospitalTab.slideTo(idx);
+                }
+            }
+        });
+
+        // 첫 번째 탭 활성화
+        var firstTab = document.querySelector('.hospital-tab-btn[data-index="0"]');
+        if (firstTab) firstTab.classList.add('active');
+        var firstMobTab = document.querySelector('.hospital-tab-btn-mob[data-index="0"]');
+        if (firstMobTab) firstMobTab.classList.add('active');
+    </script>
+
+    <!-- ============================================ -->
+    <!-- 예약-->
+    <!-- ============================================ -->
+    <section id="ask" class="u-fluid-xl u-px-20-sm u-py-150 u-py-80-sm" style="background-image: url('images/photos/reservation-bg-01.png'); background-size: cover; background-position: center;" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="0">
+        <div class="d-flex flex-column align-items-center justify-content-center u-gap-40">
+            <div>
+                <!-- EDIT: 예약/상담 유도 문구 -->
+
+                <h2 class="u-txt-white fw-700 t-fs-48 t-fs-48-sm u-lh-15 u-ls-15 text-center u-mb-20" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">[예약 유도 메인 카피]</h2>
+                <p class="u-txt-white c-fs-28 fw-400 u-lh-15 u-ls-10 text-center " data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                    [예약 유도 서브 카피]</p>
+            </div>
+            <div class="w-100-sm d-flex flex-column flex-lg-row u-gap-40 u-gap-20-sm justify-content-center align-items-center">
+                <a href="#" class="w-100-sm d-flex align-items-center justify-content-center u-txt-white u-bg-naver text-center u-px-40 u-py-18 fw-600 t-fs-20 u-lh-16 u-ls-10 u-round-full u-gap-10" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="1000">
+                    <img src="images/naver.svg" alt="">
+                    네이버 예약 <span class="material-symbols-outlined">
+                        trending_flat
+                    </span>
+                </a>
+                <a href="#" class="w-100-sm d-flex align-items-center justify-content-center u-bg-kakao text-center u-px-40 u-py-18 fw-600 t-fs-20 u-lh-16 u-ls-10 u-round-full u-gap-10" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="1000" style="color: #3F2623">
+                    <img src="images/kakao.svg" alt="">
+                    카카오 상담 <span class="material-symbols-outlined">
+                        trending_flat
+                    </span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- 푸터 -->
+
+
+<footer class="footer u-bg-dark u-pretendard u-px-0-sm u-pt-60 u-pb-60 u-pb-120-sm u-bt-1 u-bc-gray-700" id="footer02">
+
+    <div class="u-fluid-lg u-fluid-xl-sm">
+        <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between u-mb-100 u-mb-40-sm u-gap-40-sm">
+            <div class="col-12 col-lg-5">
+                <!-- EDIT: 지도 영역 - 병원별 카카오/네이버/구글 지도 임베드로 교체 -->
+                <div class="root_daum_roughmap root_daum_roughmap_landing d-flex align-items-center justify-content-center" style="width:100%; aspect-ratio:640/360; background:#87CEEB; color:#fff; font-weight:700;">지도 영역</div>
+            </div>
+            <div class="col-12 col-lg-5">
+                <h2 class="t-fs-48 fw-700 u-lh-14 u-ls-10 u-txt-white u-mb-40">오시는 길</h2>
+                <!-- EDIT: 주소 및 진료시간 -->
+                <h3 class="u-txt-white c-fs-36 fw-400 u-lh-14 u-ls-10 u-mb-20">
+                    [병원주소]
+                </h3>
+                <!-- EDIT: 대중교통 안내 (지하철역/버스 노선) -->
+                <h4 class="c-fs-22 fw-400 u-lh-15 u-ls-10 u-txt-white u-mb-20">
+                    <img class="u-mr-8" src="images/metro01.svg" alt="지하철 노선 아이콘"> [지하철역 1] - [버스 노선 안내]
+                </h4>
+                <h4 class="c-fs-22 fw-400 u-lh-15 u-ls-10 u-txt-white u-mb-20">
+                    <img class="u-mr-8" src="images/metro07.svg" alt="지하철 노선 아이콘"> [지하철역 2] - [버스 노선 안내]
+                </h4>
+                <ul class=" flex-column u-gap-4 u-mb-28 d-none">
+                    <li class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white u-ml-20" style="list-style: disc;">
+                        [주차 안내 1]
+                    </li>
+                    <li class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white u-ml-20" style="list-style: disc;">
+                        [주차 안내 2]
+                    </li>
+                </ul>
+                <!-- EDIT: 지도 링크 (네이버/카카오/구글/티맵 - 병원 실제 위치로 재발급 필요) -->
+                <div class="d-flex align-items-center justify-content-start u-gap-10 u-mb-32">
+                    <a target="_blank" class="u-px-28 u-py-8 u-round-8 t-fs-16 fw-600 u-txt-white u-lh-15 u-ls-10" style="background-color: rgba(255,255,255,0.2);" href="#">네이버 지도</a>
+                    <a target="_blank" class="u-px-28 u-py-8 u-round-8 t-fs-16 fw-600 u-txt-white u-lh-15 u-ls-10" style="background-color: rgba(255,255,255,0.2);" href="#">카카오맵</a>
+                    <a target="_blank" class="u-px-28 u-py-8 u-round-8 t-fs-16 fw-600 u-txt-white u-lh-15 u-ls-10" style="background-color: rgba(255,255,255,0.2);"  href="#">구글맵</a>
+                    <a target="_blank" class="u-px-28 u-py-8 u-round-8 t-fs-16 fw-600 u-txt-white u-lh-15 u-ls-10" style="background-color: rgba(255,255,255,0.2);"  href="#">TMAP</a>
+                </div>
+                <div class="u-mb-32">
+                    <p class="c-fs-22 fw-400 u-lh-15 u-ls-10 u-txt-white">대표번호 &nbsp; <strong class="u-txt-point t-fs-40 fw-700 u-lh-14 u-ls-10">[대표전화번호]</strong></p>
+                </div>
+                <!-- EDIT: 주소 및 진료시간 -->
+                <div class="w-75 w-100-sm">
+                    <div class="d-flex justify-content-between align-items-center u-mb-10">
+                        <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">[요일 그룹 1]</p>
+                        <strong class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">
+                            <time datetime="00:00">[진료 시작]</time>
+                            ~
+                            <time datetime="00:00">[진료 종료]</time>
+                        </strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center u-mb-10">
+                       <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">[요일 그룹 2]</p>
+                        <strong class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">
+                            <time datetime="00:00">[진료 시작]</time>
+                            ~
+                            <time class="u-txt-point" datetime="00:00">[진료 종료]</time>
+                        </strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center u-mb-10">
+                        <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">[요일 그룹 3]</p>
+                        <strong class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">
+                            <time datetime="00:00">[진료 시작]</time>
+                            ~
+                            <time datetime="00:00">[진료 종료]</time>
+                        </strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">점심시간</p>
+                        <strong class="c-fs-20 fw-400 u-lh-15 u-ls-10 u-txt-white">
+                            <time datetime="00:00">[휴게 시작]</time>
+                            ~
+                            <time datetime="00:00">[휴게 종료]</time>
+                        </strong>
+                    </div>
+                    <p class="u-txt-gray-200 c-fs-12 u-mt-20">
+                        *[휴진 안내 문구]
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center u-gap-32-sm u-py-40-sm">
+            <!-- EDIT: 병원 사업자 정보 (푸터) -->
+            <div>
+                <p class="u-txt-white c-fs-20 fw-400 u-lh-15 u-ls-10">
+                    [병원명]의원 |
+                    대표 : [대표원장명] | <br class="d-block d-lg-none">
+                    사업자등록번호 : [사업자등록번호] | <br class="d-none d-lg-block">
+                    주소 :  [병원주소] |
+                    <a href="#" class="u-txt-white c-fs-20 fw-400 u-lh-15 u-ls-10" data-bs-toggle="modal" data-bs-target="#modalNonCovered">비급여 수가표</a>
+                </p>
+                <!-- <div class="d-flex justify-content-start align-items-center u-gap-16 u-mt-30 u-txt-gray-700 fw-400 c-fs-14">
+                    <a href="#" class="u-txt-gray-700 fw-400 c-fs-14" data-bs-toggle="modal" data-bs-target="#modalPrivacy">개인정보처리방침</a>
+                    <a href="#" class="u-txt-gray-700 fw-400 c-fs-14" data-bs-toggle="modal" data-bs-target="#modalNonCovered">비급여 수가표</a>
+                </div> -->
+            </div>
+            <div class="d-flex u-gap-20 u-pr-60 u-pr-0-sm">
+                <a href="#">
+                    <img src="images/naver_ft.svg" alt="네이버 예약버튼">
+                </a>
+                 <a href="#">
+                    <img src="images/blog_ft.svg" alt="네이버 블로그 버튼">
+                </a>
+                 <a href="#">
+                    <img src="images/kakao_ft.svg" alt="카카오 채널버튼">
+                </a>
+                 <!-- <a href="">
+                    <img src="images/insta_ft.svg" alt="인스타그램 버튼">
+                </a> -->
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- 이용약관 모달 -->
+<div class="modal fade" id="modalProvision" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-24 border-0">
+            <div class="modal-header u-p-24 u-bd-b-1">
+                <h5 class="modal-title fw-700 t-fs-20">이용약관</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body u-p-32 c-fs-15 u-lh-160 u-txt-body" style="max-height: 60vh; overflow-y: auto;">
+                제1조 (목적)<br />
+이 약관은 [병원명]의원(이하 '병원')이 운영하는 홈페이지에서 제공하는 서비스의 이용과 관련하여 병원과 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.<br />
+<br />
+제2조 (정의)<br />
+1. '홈페이지'란 병원이 정보 제공 및 진료 예약·상담을 위해 운영하는 인터넷 사이트를 말합니다.<br />
+2. '이용자'란 홈페이지에 접속하여 이 약관에 따라 서비스를 이용하는 자를 말합니다.<br />
+<br />
+제3조 (약관의 효력 및 변경)<br />
+1. 이 약관은 홈페이지에 게시함으로써 효력이 발생합니다.<br />
+2. 병원은 관련 법령을 위배하지 않는 범위에서 약관을 변경할 수 있으며, 변경 시 홈페이지에 공지합니다.<br />
+<br />
+제4조 (서비스의 제공)<br />
+병원은 다음의 서비스를 제공합니다.<br />
+1. 병원 및 진료 정보 안내<br />
+2. 온라인 진료 예약 및 상담 접수<br />
+3. 기타 병원이 정하는 서비스<br />
+<br />
+제5조 (서비스 이용시간)<br />
+서비스 이용은 연중무휴 1일 24시간을 원칙으로 합니다. 다만 시스템 점검, 통신 장애 등의 사유로 일시 중단될 수 있습니다.<br />
+<br />
+제6조 (이용자의 의무)<br />
+이용자는 다음 행위를 하여서는 안 됩니다.<br />
+1. 타인의 정보를 도용하거나 허위 정보를 입력하는 행위<br />
+2. 병원의 운영을 방해하거나 명예를 훼손하는 행위<br />
+3. 관련 법령 및 이 약관에서 금지하는 행위<br />
+<br />
+제7조 (게시물의 관리)<br />
+병원은 이용자가 게시한 내용이 관련 법령에 위반되거나 타인의 권리를 침해하는 경우 사전 통지 없이 삭제할 수 있습니다.<br />
+<br />
+제8조 (의료상담의 한계)<br />
+홈페이지를 통한 상담은 일반적인 정보 제공을 목적으로 하며, 실제 진단 및 치료를 대신할 수 없습니다. 정확한 진단은 반드시 내원 진료를 통해 이루어집니다.<br />
+<br />
+제9조 (책임의 한계)<br />
+1. 병원은 천재지변, 통신 장애 등 불가항력으로 인한 서비스 중단에 대해 책임지지 않습니다.<br />
+2. 홈페이지에 게시된 정보의 단순 참고로 발생한 결과에 대해 병원은 법적 책임을 지지 않습니다.<br />
+<br />
+제10조 (준거법 및 관할)<br />
+이 약관과 관련된 분쟁은 대한민국 법령을 준거법으로 하며, 관할 법원은 민사소송법에 따릅니다.<br />
+<br />
+- 시행일자: [2026년 06월 08일]            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 개인정보처리방침 모달 -->
+<div class="modal fade" id="modalPrivacy" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-24 border-0">
+            <div class="modal-header u-p-24 u-bd-b-1">
+                <h5 class="modal-title fw-700 t-fs-20 u-txt-main">개인정보처리방침</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body u-p-32 c-fs-15 u-lh-160 u-txt-body" style="max-height: 60vh; overflow-y: auto;">
+                [병원명]의원(이하 '병원')은 「개인정보 보호법」 및 「의료법」 등 관련 법령을 준수하며, 정보주체의 개인정보를 보호하기 위해 다음과 같은 처리방침을 둡니다.<br />
+<br />
+제1조 (개인정보의 처리 목적)<br />
+병원은 다음의 목적으로 개인정보를 처리하며, 목적 외의 용도로는 이용하지 않습니다.<br />
+1. 진료 예약 및 상담 접수<br />
+2. 진료, 검사, 처방 등 의료서비스 제공<br />
+3. 진료비 청구 및 수납<br />
+4. 환자 본인 확인 및 의무기록 관리<br />
+5. 진료 관련 안내 및 민원 처리<br />
+<br />
+제2조 (처리하는 개인정보 항목)<br />
+1. 필수항목: 성명, 생년월일, 연락처, 주소<br />
+2. 진료 과정에서 수집되는 항목: 건강상태, 진료기록, 검사결과 등 의료정보(민감정보)<br />
+3. 인터넷 문의 시: 성명, 연락처, 이메일<br />
+<br />
+제3조 (개인정보의 처리 및 보유 기간)<br />
+1. 병원은 법령에 따른 보유기간 또는 정보주체로부터 동의받은 기간 내에서 개인정보를 처리·보유합니다.<br />
+2. 의료법에 따른 의무기록 보존기간은 다음과 같습니다.<br />
+   - 진료기록부: 10년<br />
+   - 수술기록: 10년<br />
+   - 처방전: 2년<br />
+   - 진단서 등 부본: 3년<br />
+3. 보유기간이 경과한 개인정보는 지체 없이 파기합니다.<br />
+<br />
+제4조 (개인정보의 제3자 제공)<br />
+병원은 정보주체의 동의, 법령의 규정 등 「개인정보 보호법」 제17조 및 제18조에 해당하는 경우에만 개인정보를 제3자에게 제공합니다. 다만 건강보험 청구 등 법령에 근거한 경우는 예외로 합니다.<br />
+<br />
+제5조 (정보주체의 권리·의무 및 행사방법)<br />
+정보주체는 언제든지 자신의 개인정보에 대한 열람·정정·삭제·처리정지를 요구할 수 있으며, 병원은 관련 법령에 따라 지체 없이 조치합니다. 단, 의료법상 의무기록은 보존의무에 따라 삭제가 제한될 수 있습니다.<br />
+<br />
+제6조 (개인정보의 파기절차 및 방법)<br />
+1. 전자적 파일: 복구 불가능한 방법으로 영구 삭제<br />
+2. 종이 문서: 분쇄 또는 소각<br />
+<br />
+제7조 (개인정보의 안전성 확보 조치)<br />
+병원은 개인정보의 안전한 처리를 위해 접근권한 관리, 접근통제, 암호화, 보안프로그램 설치 등 기술적·관리적 보호조치를 시행합니다.<br />
+<br />
+제8조 (개인정보 보호책임자)<br />
+병원은 개인정보 처리에 관한 업무를 총괄하는 개인정보 보호책임자를 두고 있습니다.<br />
+- 개인정보 보호책임자: [담당자명 / 직책]<br />
+- 연락처: [담당자 연락처]<br />
+<br />
+제9조 (권익침해 구제방법)<br />
+개인정보 침해에 대한 신고나 상담이 필요한 경우 아래 기관에 문의하실 수 있습니다.<br />
+- 개인정보침해신고센터 (privacy.kisa.or.kr / 국번 없이 118)<br />
+- 개인정보 분쟁조정위원회 (kopico.go.kr / 1833-6972)<br />
+- 대검찰청 사이버수사과 (1301)<br />
+- 경찰청 사이버수사국 (ecrm.police.go.kr / 182)<br />
+<br />
+제10조 (개인정보처리방침의 변경)<br />
+이 개인정보처리방침은 시행일로부터 적용되며, 변경 시 병원 홈페이지를 통해 공지합니다.<br />
+<br />
+- 시행일자: [2026년 06월 08일]            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 비급여 수가표 모달 -->
+<div class="modal fade" id="modalNonCovered" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-16 u-bd-n shadow-soft">
+            <div class="modal-header u-bg-soft">
+                <h5 class="modal-title fw-700">비급여 수가표</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body u-p-20">
+                <table class="u-table" style="width:100%;">
+                    <thead class="u-bg-gray-100 u-txt-title">
+                        <tr>
+                            <th class="u-p-16" style="width:14%;">대분류</th>
+                            <th class="u-p-16" style="width:14%;"></th>
+                            <th class="u-p-16" style="width:30%;">항목명</th>
+                            <th class="u-p-16" style="width:21%;">가격</th>
+                            <th class="u-p-16" style="width:21%;">비고</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr>
+                                <td colspan="5" class="u-p-40 u-txt-center u-txt-muted">등록된 항목이 없습니다.</td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 퀵메뉴 (PC) -->
+<div id="quick_menu_pill" class="u-pretendard d-none d-lg-block">
+    <div class="quick_menu_pill-container">
+        <div class="quick_menu_pill-items active">
+            <ul class="u-gap-8 d-flex flex-column">
+                <li>
+                                            <a href="#" target="_blank" class="qm-bar-fixed-item u-bg-main">
+                            <img src="images/q01.svg" alt="네이버 예약 아이콘" />
+                            <div class="qm-bar-fixed-item-text">
+                                <p class="fw-500 c-fs-16 u-lh-14 u-ls-10 u-txt-white">네이버 예약</p>
+                            </div>
+                        </a>
+                                    </li>
+                <li>
+                                            <a href="#" target="_blank" class="qm-bar-fixed-item u-bg-main">
+                            <img style="filter: brightness(100);" src="images/q02.svg" alt="카카오톡 아이콘" />
+                            <div class="qm-bar-fixed-item-text">
+                                <p class="fw-500 c-fs-16 u-lh-14 u-ls-10 u-txt-white">카톡 상담</p>
+                            </div>
+                        </a>
+                                    </li>
+                <li>
+                                            <a href="#" target="_blank" class="qm-bar-fixed-item u-bg-main">
+                            <img src="images/q03.svg" alt="네이버 블로그 아이콘" />
+                            <div class="qm-bar-fixed-item-text">
+                                <p class="fw-500 c-fs-16 u-lh-14 u-ls-10 u-txt-white">블로그</p>
+                            </div>
+                        </a>
+                                    </li>
+                <!--li>
+                                    </li>
+                <li-->
+                    <a href="#footer02" class="qm-bar-fixed-item u-bg-main">
+                        <img src="images/q05.svg" alt="맵 핀모양 아이콘" />
+                        <div class="qm-bar-fixed-item-text">
+                            <p class="fw-500 c-fs-16 u-lh-14 u-ls-10 u-txt-white">오시는 길</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <button type="button" id="qm_pill_toggle" class="qm-pill-toggle u-bg-white u-mt-16-sm">
+        <img class="w-100 w-50-sm" src="images/quickLogo.svg" alt="치과로고" />
+    </button>
+    <button type="button" class="u-mt-8 u-mt-16-sm u-txt-gray-400 u-op-5 u-bd-n u-bg-light" id="scrollTop">
+        <span class="material-symbols-outlined c-fs-32 c-fs-44-sm u-txt-dark">North</span>
+    </button>
+</div>
+
+
+<!-- 퀵메뉴 (모바일) -->
+<div id="quick_menu_mobile" class="u-bg-white d-block d-lg-none position-fixed w-100 u-pretendard" style="bottom: 0; left: 0; z-index: 3">
+    <ul class="d-flex">
+        <li class="flex-1 d-flex align-items-center justify-content-center">
+            <!-- EDIT: 대표 전화번호 (tel: 링크) -->
+            <a href="#" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
+                <img style="    filter: hue-rotate(0deg);" class="w-max u-mb-4-sm" src="images/tel.svg" alt="전화 아이콘">
+                <p class="c-fs-14-sm fw-500 u-lh-15 u-txt-dark text-center">전화문의</p>
+            </a>
+        </li>
+        <li class="flex-1 u-py-16-sm">
+                            <a href="#" target="_blank" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <img class="w-max u-mb-4-sm" src="images/naverMo.svg" alt="예약 아이콘" />
+                    <div class="qm-bar-fixed-item-text">
+                        <p class="c-fs-14-sm fw-500 u-lh-15 u-txt-dark text-center">예약</p>
+                    </div>
+                </a>
+                    </li>
+        <li class="flex-1 u-py-16-sm">
+                            <a href="#" target="_blank" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <img class="w-max u-mb-4-sm" src="images/kakaomo.svg" alt="카카오톡 아이콘" />
+                    <div class="qm-bar-fixed-item-text">
+                        <p class="c-fs-14-sm fw-500 u-lh-15 u-txt-dark text-center">카카오톡</p>
+                    </div>
+                </a>
+                    </li>
+        <li class="flex-1 u-py-16-sm">
+                            <a href="#" target="_blank" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <img class="w-max u-mb-4-sm" src="images/blogmo.svg" alt="네이버 블로그 아이콘" />
+                    <div class="qm-bar-fixed-item-text">
+                        <p class="c-fs-14-sm fw-500 u-lh-15 u-txt-dark text-center">블로그</p>
+                    </div>
+                </a>
+                    </li>
+        <li class="flex-1 u-py-16-sm">
+            <button type="button" class="w-100 h-100 d-flex flex-column justify-content-center align-items-center u-bd-n u-bg-transparent" id="scrollTop2">
+                <span class="material-symbols-outlined c-fs-32 c-fs-44-sm u-mb-4-sm u-txt-dark">North</span>
+                <p class="c-fs-14-sm fw-500 u-lh-15 u-txt-dark text-center">TOP</p>
+            </button>
+        </li>
+    </ul>
+</div>
+
+
+<script>
+    AOS.init();
+</script>
+
+
+    <!-- EDIT: 지도 위젯 - 원본은 특정 병원 계정으로 등록된 다음(Daum) 로드맵 key라 여기서는 뺐습니다.
+         병원별로 카카오/다음 로드맵(https://map.kakao.com/) 또는 구글맵 iframe을 새로 발급받아 넣어주세요. -->
+
+    <!-- 이미지 로드 실패 안전장치: 사진을 아직 안 넣은 자리도 레이아웃이 무너지지 않게
+         4:3 비율 + 옅은 배경색으로 자리를 유지합니다. (README 참고) -->
+    <script>
+        document.addEventListener('error', function (e) {
+            if (e.target.tagName === 'IMG') {
+                var img = e.target;
+                img.style.background = '#e8eef3';
+                if (!img.style.aspectRatio) img.style.aspectRatio = '4 / 3';
+                img.style.objectFit = 'cover';
+            }
+        }, true);
+    </script>
+
+</body>
+</html>
